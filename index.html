@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hybrid Grind: 5-Day KB + Gym Workout Plan</title>
+    <title>Hybrid Grind: 30-Day KB + Gym Workout Plan</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -19,7 +18,8 @@
                             dark: '#0D0E12',
                             card: '#16181E',
                             border: '#262933',
-                            accent: '#20E274'
+                            accent: '#20E274',
+                            cyan: '#06B6D4'
                         }
                     },
                     fontFamily: {
@@ -39,7 +39,6 @@
             background-color: #0D0E12;
             color: #F3F4F6;
         }
-        /* Custom scrollbar for clean UI */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -54,26 +53,17 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #FF2E4C;
         }
-        .glow-red {
-            box-shadow: 0 0 25px rgba(255, 46, 76, 0.25);
-        }
-        .glow-green {
-            box-shadow: 0 0 20px rgba(32, 226, 116, 0.2);
-        }
         .gradient-text {
             background: linear-gradient(135deg, #FF2E4C 0%, #FF5E36 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-        }
-        .gradient-border {
-            border-image: linear-gradient(to right, #FF2E4C, #FF5E36) 1;
         }
     </style>
 </head>
 <body class="min-h-screen pb-12 antialiased selection:bg-brand-red selection:text-white">
 
     <!-- Top Navigation / Brand Header -->
-    <header class="border-b border-brand-border bg-brand-dark/80 backdrop-blur sticky top-0 z-50">
+    <header class="border-b border-brand-border bg-brand-dark/90 backdrop-blur sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-red to-brand-orange flex items-center justify-center text-white shadow-lg shadow-brand-red/30">
@@ -81,48 +71,77 @@
                 </div>
                 <div>
                     <h1 class="font-extrabold text-lg sm:text-xl tracking-tight uppercase flex items-center gap-2">
-                        HYBRID <span class="gradient-text">GRIND</span>
+                        HYBRID <span class="gradient-text">30-DAY GRIND</span>
                     </h1>
-                    <p class="text-[10px] sm:text-xs text-gray-400 font-medium">KB Conditioning + Heavy Gym Split</p>
+                    <p class="text-[10px] sm:text-xs text-gray-400 font-medium">Justin's 6 Cycles × 5 Days Plan</p>
                 </div>
             </div>
-            <!-- Main View Switcher Buttons -->
-            <div class="flex items-center gap-2">
-                <button id="viewWorkoutBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-brand-red text-white shadow-md">
-                    <i class="fa-solid fa-bolt"></i> <span class="hidden sm:inline">Workout Plan</span>
+
+            <!-- Top Level Navigation Tabs -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button id="navWorkoutTab" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-red text-white shadow-md shadow-brand-red/20">
+                    <i class="fa-solid fa-bolt"></i> <span class="hidden sm:inline">Workout</span>
                 </button>
-                <button id="viewHistoryBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-brand-card border border-brand-border text-gray-300 hover:text-white hover:border-gray-500">
-                    <i class="fa-solid fa-chart-line text-brand-accent"></i> <span class="hidden sm:inline">Progress & Weight Log</span>
+                <button id="navCalendarTab" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500">
+                    <i class="fa-solid fa-calendar-check text-brand-orange"></i> <span class="hidden sm:inline">Monthly Calendar</span>
                 </button>
-                <button id="viewCalendarBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-brand-card border border-brand-border text-gray-300 hover:text-white hover:border-gray-500">
-                    <i class="fa-solid fa-calendar-days text-brand-orange"></i> <span class="hidden sm:inline">Calendar</span>
+                <button id="navHistoryTab" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500">
+                    <i class="fa-solid fa-chart-line text-brand-accent"></i> <span class="hidden sm:inline">Progress Log</span>
                 </button>
-                <button id="resetPlanBtn" title="Reset Exercises to Default Routine" class="text-xs text-gray-300 hover:text-brand-orange transition px-2.5 py-1.5 rounded-lg border border-brand-border hover:border-brand-orange/50 bg-brand-card flex items-center gap-1">
-                    <i class="fa-solid fa-rotate-left text-brand-orange"></i> <span class="hidden md:inline">Reset Routine</span>
-                </button>
-                <button id="resetDataBtn" title="Reset Logged History" class="text-xs text-gray-400 hover:text-brand-red transition p-2 rounded-lg border border-brand-border hover:border-brand-red/50">
-                    <i class="fa-solid fa-rotate-right"></i>
+                <button id="resetPlanBtn" title="Reset Exercises to Default 30-Day Routine" class="text-xs text-gray-400 hover:text-brand-orange transition p-2 rounded-xl border border-brand-border hover:border-brand-orange/50 bg-brand-card ml-1">
+                    <i class="fa-solid fa-rotate-left"></i>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
 
-        <!-- WORKOUT PLAN VIEW SECTION -->
-        <section id="workoutViewSection" class="space-y-6">
-            <!-- Days Selector Tabs -->
-            <div class="flex items-center justify-between flex-wrap gap-3 border-b border-brand-border pb-4">
-                <div>
-                    <h2 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
-                        <i class="fa-solid fa-layer-group text-brand-orange"></i> 5-DAY INTENSE PROGRAM
-                    </h2>
-                    <p class="text-xs text-gray-400">Select a day to view KB Warmup + Gym Session and record your weights</p>
+        <!-- 30-DAY PROGRESS DASHBOARD BANNER -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 w-full md:w-auto">
+                <div class="w-14 h-14 rounded-2xl bg-brand-dark border border-brand-border flex flex-col items-center justify-center font-black shrink-0">
+                    <span id="dashCurrentDay" class="text-xl text-brand-orange leading-none">1</span>
+                    <span class="text-[9px] text-gray-500 uppercase">OF 30</span>
                 </div>
-                <!-- Day Navigation Buttons -->
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full" id="dayTabsContainer">
-                    <!-- Dynamic tabs generated -->
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="dashCycleBadge" class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-brand-red/20 text-brand-red border border-brand-red/30">Cycle 1</span>
+                        <span id="dashDayFocus" class="text-xs text-gray-400 font-medium">Upper Body Push & KB</span>
+                    </div>
+                    <h2 id="dashDayTitle" class="text-lg font-black text-white">Day 1: Heavy Bench & KB Push Press</h2>
+                </div>
+            </div>
+
+            <!-- Progress Bar & Quick Stats -->
+            <div class="w-full md:w-80 space-y-2">
+                <div class="flex justify-between text-xs">
+                    <span class="text-gray-400 font-medium">30-Day Completion</span>
+                    <span id="dashPercentText" class="font-bold text-brand-accent">0% (0/30 Days)</span>
+                </div>
+                <div class="w-full bg-brand-dark h-2.5 rounded-full overflow-hidden border border-brand-border">
+                    <div id="dashProgressBar" class="bg-gradient-to-r from-brand-orange to-brand-accent h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 1: WORKOUT PLAN VIEW SECTION -->
+        <section id="workoutViewSection" class="space-y-6">
+            <!-- Cycle Filter & Day Tabs Selector -->
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2 border-b border-brand-border/60 pb-3">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar-days text-brand-orange"></i> Select Cycle (1-6)
+                    </span>
+                    <div id="cycleButtonsContainer" class="flex gap-1.5 overflow-x-auto">
+                        <!-- Dynamic Cycle Selector Buttons (1 to 6) -->
+                    </div>
+                </div>
+
+                <!-- 5 Days per Active Cycle -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1" id="dayTabsContainer">
+                    <!-- Dynamic Day Buttons rendered here -->
                 </div>
             </div>
 
@@ -132,10 +151,57 @@
             </div>
         </section>
 
-        <!-- WEIGHT & PROGRESS LOG HISTORY VIEW SECTION -->
+        <!-- TAB 2: MONTHLY CALENDAR HABIT TRACKER TAB VIEW -->
+        <section id="calendarViewSection" class="hidden space-y-6">
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-border pb-4">
+                    <div>
+                        <h2 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-days text-brand-orange"></i> Monthly Workout Calendar
+                        </h2>
+                        <p class="text-xs text-gray-400">Completion-focused calendar. Highlights completed workout dates only.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="calendarMonthLabel" class="text-xs font-bold text-white uppercase tracking-wider bg-brand-dark px-3 py-1.5 rounded-xl border border-brand-border">
+                            Current Month
+                        </span>
+                        <span id="calendarStatsBadge" class="text-xs font-mono font-bold text-brand-accent px-3 py-1.5 rounded-xl bg-brand-dark border border-brand-border">
+                            0 / 30 Days Finished (0%)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Days of Week Header -->
+                <div class="grid grid-cols-7 gap-2 text-center text-[11px] font-black uppercase text-gray-400 tracking-wider">
+                    <div class="py-1 text-brand-red">Sun</div>
+                    <div class="py-1">Mon</div>
+                    <div class="py-1">Tue</div>
+                    <div class="py-1">Wed</div>
+                    <div class="py-1">Thu</div>
+                    <div class="py-1">Fri</div>
+                    <div class="py-1 text-brand-orange">Sat</div>
+                </div>
+                
+                <!-- True 7-Column Monthly Calendar Grid -->
+                <div id="calendarGridContainer" class="grid grid-cols-7 gap-2">
+                    <!-- Dynamic Month Calendar Days rendered here -->
+                </div>
+
+                <!-- Calendar Legend -->
+                <div class="flex items-center justify-center flex-wrap gap-4 pt-4 border-t border-brand-border/60 text-xs text-gray-400 font-medium">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-brand-accent/20 border border-brand-accent"></span> Completed Workout Date
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-brand-dark border border-brand-orange ring-1 ring-brand-orange"></span> Today's Date
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: WEIGHT & PROGRESS LOG HISTORY VIEW SECTION -->
         <section id="historyViewSection" class="hidden space-y-6">
             <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-6">
-                <!-- Header & Filters -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-border pb-4">
                     <div>
                         <h2 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
@@ -143,62 +209,25 @@
                         </h2>
                         <p class="text-xs text-gray-400">Track PRs, saved weights, and personal records over time</p>
                     </div>
-                    <!-- Search Input -->
                     <div class="relative w-full sm:w-64">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-xs text-gray-500"></i>
                         <input type="text" id="logSearchInput" placeholder="Filter by exercise or date..." class="w-full bg-brand-dark border border-brand-border rounded-xl pl-9 pr-3 py-2 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-accent transition">
                     </div>
                 </div>
 
-                <!-- Personal Records / Quick PR Highlights Bar -->
                 <div>
                     <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                         <i class="fa-solid fa-trophy text-brand-orange"></i> Recorded Best Lift PRs
                     </h3>
-                    <div id="prHighlightsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                        <!-- Dynamic PR badges rendered here -->
-                    </div>
+                    <div id="prHighlightsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
                 </div>
 
-                <!-- Recorded Logs List Table/Cards -->
                 <div class="space-y-3">
                     <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center justify-between">
                         <span>All Recorded Sets</span>
                         <span id="logCountBadge" class="text-brand-accent font-mono font-bold">0 Entry Logs</span>
                     </h3>
-                    <div id="logsHistoryList" class="space-y-2">
-                        <!-- Dynamic log items rendered here -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CALENDAR VIEW SECTION -->
-        <section id="calendarViewSection" class="hidden space-y-6">
-            <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-border pb-4">
-                    <div>
-                        <h2 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-check text-brand-orange"></i> Workout Calendar
-                        </h2>
-                        <p class="text-xs text-gray-400">View days with logged workout activity</p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <button id="prevMonthBtn" class="p-2 bg-brand-dark border border-brand-border rounded-lg hover:bg-brand-red text-white transition">
-                            <i class="fa-solid fa-chevron-left"></i>
-                        </button>
-                        <span id="calendarMonthYear" class="font-bold text-white min-w-[130px] text-center"></span>
-                        <button id="nextMonthBtn" class="p-2 bg-brand-dark border border-brand-border rounded-lg hover:bg-brand-red text-white transition">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-7 gap-2 mb-2 text-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-                </div>
-                <div id="calendarGrid" class="grid grid-cols-7 gap-2 sm:gap-3">
-                    <!-- Days will be rendered here -->
+                    <div id="logsHistoryList" class="space-y-2"></div>
                 </div>
             </div>
         </section>
@@ -211,7 +240,7 @@
                 </h2>
                 <span class="text-xs text-gray-400">Auto-saved to browser</span>
             </div>
-            <textarea id="workoutNotes" rows="3" placeholder="Log overall body feeling, energy level, kettlebell weight progression (e.g. upgraded to 28kg KB), or injuries..." class="w-full bg-brand-dark/90 border border-brand-border rounded-xl p-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-red transition resize-none"></textarea>
+            <textarea id="workoutNotes" rows="3" placeholder="Log overall body feeling, energy level, kettlebell weight progression..." class="w-full bg-brand-dark/90 border border-brand-border rounded-xl p-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-red transition resize-none"></textarea>
         </section>
     </main>
 
@@ -268,136 +297,133 @@
         <span id="toastMsg">Progress saved!</span>
     </div>
 
-    <!-- JAVASCRIPT APP LOGIC -->
     <script>
-        // Data Structure for Default 5-Day Hybrid Plan (Streamlined for 60 Min Total: 20-30m KB + ~30m Gym)
-        const defaultWorkoutPlan = [
-            {
-                dayNum: 1,
-                title: "Upper Body Push + KB Conditioning Flow",
-                focus: "Chest, Shoulders & Explosive Push (50-60 Min Total)",
-                kbSession: {
-                    title: "20-30 Min KB Full Body EMOM & Push Warmup",
-                    duration: "20-30 Mins",
-                    focus: "EMOM / Flow: KB Swings, Clean & Press, Push-up Sweeps & Goblet Squat Hinge",
-                    link: "https://www.youtube.com/results?search_query=20+to+30+min+full+body+kettlebell+workout"
-                },
-                gymSession: [
-                    { name: "Barbell Bench Press", sets: "3", reps: "6 - 8", category: "Chest (Heavy)" },
-                    { name: "Standing Dumbbell Overhead Press", sets: "3", reps: "8 - 10", category: "Shoulders" },
-                    { name: "Incline Dumbbell Fly / Press", sets: "3", reps: "10 - 12", category: "Upper Chest" },
-                    { name: "Tricep Rope Pushdowns", sets: "3", reps: "12 - 15", category: "Triceps" }
-                ]
-            },
-            {
-                dayNum: 2,
-                title: "Lower Body Quad/Glute Focus + KB Athletic Flow",
-                focus: "Quads, Glutes & KB Power (50-60 Min Total)",
-                kbSession: {
-                    title: "20-30 Min KB Leg & Lower Body AMRAP Flow",
-                    duration: "20-30 Mins",
-                    focus: "AMRAP: KB Goblet Squats, Reverse Lunges, Clean-to-Squat & Heavy Swings",
-                    link: "https://www.youtube.com/results?search_query=30+min+kettlebell+leg+workout"
-                },
-                gymSession: [
-                    { name: "Barbell Back Squats", sets: "3", reps: "6 - 8", category: "Quads & Glutes" },
-                    { name: "Romanian Dumbbell Deadlifts", sets: "3", reps: "8 - 10", category: "Hamstrings & Glutes" },
-                    { name: "Leg Press or Bulgarian Split Squats", sets: "3", reps: "10 - 12", category: "Quads" },
-                    { name: "Standing Calf Raises / Ab Circuit", sets: "3", reps: "15 - 20", category: "Calves & Core" }
-                ]
-            },
-            {
-                dayNum: 3,
-                title: "Upper Body Pull & Core + KB Metcon",
-                focus: "Lats, Upper Back, Biceps & KB Engine (50-60 Min Total)",
-                kbSession: {
-                    title: "20-30 Min Kettlebell MetCon Engine Builder",
-                    duration: "20-30 Mins",
-                    focus: "KB Renegade Rows, High Pulls, Single-Arm Swings & Halo Core Flow",
-                    link: "https://www.youtube.com/results?search_query=30+min+kettlebell+metcon"
-                },
-                gymSession: [
-                    { name: "Barbell / Chest-Supported Rows", sets: "3", reps: "6 - 8", category: "Back Thickness" },
-                    { name: "Lat Pulldowns or Weighted Pull-Ups", sets: "3", reps: "8 - 10", category: "Lats" },
-                    { name: "Face Pulls", sets: "3", reps: "15", category: "Rear Delts / Shoulders" },
-                    { name: "Incline Dumbbell Bicep Curls", sets: "3", reps: "10 - 12", category: "Biceps" }
-                ]
-            },
-            {
-                dayNum: 4,
-                title: "Posterior Chain (Deadlift) + KB Hinge",
-                focus: "Posterior Chain & Heavy Hinge Work (50-60 Min Total)",
-                kbSession: {
-                    title: "20-30 Min KB Posterior Hinge & Swings",
-                    duration: "20-30 Mins",
-                    focus: "Heavy Swings, Single-Leg KB Deadlifts, Clean Ladders & Windmills",
-                    link: "https://www.youtube.com/results?search_query=30+min+kettlebell+posterior+chain"
-                },
-                gymSession: [
-                    { name: "Conventional Barbell Deadlifts", sets: "3", reps: "5", category: "Heavy Hinge" },
-                    { name: "Barbell Hip Thrusts or Hamstring Curls", sets: "3", reps: "8 - 10", category: "Glutes & Hamstrings" },
-                    { name: "Lat Pulldowns (Neutral Grip)", sets: "3", reps: "10 - 12", category: "Lats & Back" },
-                    { name: "Hanging Leg Raises / Ab Wheel", sets: "3", reps: "12 - 15", category: "Core" }
-                ]
-            },
-            {
-                dayNum: 5,
-                title: "Full Body Explosive & Hypertrophy Finisher",
-                focus: "Shoulders, Arms & Conditioning Sprint (50-60 Min Total)",
-                kbSession: {
-                    title: "20-30 Min KB Explosive Full-Body Sprint",
-                    duration: "20-30 Mins",
-                    focus: "KB Snatches, Push Presses, Thrusters, Cluster Ladders & Swings",
-                    link: "https://www.youtube.com/results?search_query=30+min+kettlebell+hiit"
-                },
-                gymSession: [
-                    { name: "Dumbbell Push Press / Arnold Press", sets: "3", reps: "8 - 10", category: "Shoulders" },
-                    { name: "EZ-Bar Bicep Curls", sets: "3", reps: "10 - 12", category: "Biceps" },
-                    { name: "Skull Crushers or Overhead Tricep Ext", sets: "3", reps: "10 - 12", category: "Triceps" },
-                    { name: "Cable Lateral Raises", sets: "3", reps: "12 - 15", category: "Side Delts" }
-                ]
-            }
-        ];
+        // Generator for 30 Distinct Days across 6 Cycles
+        function generate30DayPlan() {
+            const plan = [];
 
-        // Active State
-        let workoutPlan = JSON.parse(localStorage.getItem('hybridGrind_v3_plan')) || JSON.parse(JSON.stringify(defaultWorkoutPlan));
-        let activeDayIndex = 0;
-        let activeView = 'workout';
-        let userProgress = JSON.parse(localStorage.getItem('hybridGrind_v2_progress')) || {
+            const dayTemplates = [
+                // Day 1 Type: Upper Body Push + KB
+                [
+                    { title: "Heavy Barbell Bench & KB Push Flow", focus: "Chest, Shoulders & KB Push", kbTitle: "20-30 Min KB Push Press & Clean Flow", kbFocus: "Clean & Push Press, KB Floor Press & Swings", gym: [{name: "Barbell Bench Press", sets: "4", reps: "6", category: "Chest (Heavy)"}, {name: "Standing Dumbbell OHP", sets: "3", reps: "8-10", category: "Shoulders"}, {name: "Incline DB Flyes", sets: "3", reps: "12", category: "Upper Chest"}, {name: "Tricep Rope Pushdowns", sets: "3", reps: "12-15", category: "Triceps"}] },
+                    { title: "Incline DB Press & Dips", focus: "Upper Chest & Delts", kbTitle: "20-30 Min KB Overhead Conditioning", kbFocus: "Single-Arm KB Press, Pushups & High Swings", gym: [{name: "Incline Dumbbell Bench Press", sets: "4", reps: "8-10", category: "Upper Chest"}, {name: "Weighted / Bodyweight Dips", sets: "3", reps: "10-12", category: "Lower Chest & Triceps"}, {name: "Cable Lateral Raises", sets: "4", reps: "12-15", category: "Side Delts"}, {name: "Skull Crushers (EZ-Bar)", sets: "3", reps: "10-12", category: "Triceps"}] },
+                    { title: "Strict Military Press & Landmine", focus: "Delts & Chest Hypertrophy", kbTitle: "20-30 Min KB Snatch & Push Ladder", kbFocus: "KB Snatches, Overhead Carry & Pushup Sweeps", gym: [{name: "Standing Barbell OHP", sets: "4", reps: "5-6", category: "Shoulders (Heavy)"}, {name: "Landmine Chest Press", sets: "3", reps: "10-12", category: "Inner Chest"}, {name: "Dumbbell Arnold Press", sets: "3", reps: "10", category: "Delts"}, {name: "Overhead DB Tricep Extension", sets: "3", reps: "12", category: "Triceps"}] },
+                    { title: "Pause Bench & DB Arnold Burn", focus: "Chest Explosiveness & Arms", kbTitle: "20-30 Min KB Thruster & Metcon Flow", kbFocus: "Double KB Thrusters, Goblet Cleans & Core", gym: [{name: "Pause Barbell Bench Press", sets: "4", reps: "5", category: "Chest (Power)"}, {name: "Seated DB Shoulder Press", sets: "3", reps: "8-10", category: "Shoulders"}, {name: "Cable Chest Flyes (High to Low)", sets: "3", reps: "12-15", category: "Lower Chest"}, {name: "Overhead Cable Tricep Extension", sets: "3", reps: "12", category: "Triceps"}] },
+                    { title: "Floor Press & Cable Chest Flyes", focus: "Chest Lockout & Delts", kbTitle: "20-30 Min KB Double Press Sprint", kbFocus: "KB Double Floor Press, Renegade Rows & Swings", gym: [{name: "Barbell Floor Press", sets: "4", reps: "6-8", category: "Chest & Triceps"}, {name: "DB Incline Press (Parallel Grip)", sets: "3", reps: "10", category: "Upper Chest"}, {name: "Upright Rows (EZ-Bar)", sets: "3", reps: "12", category: "Delts & Traps"}, {name: "Dips to Failure", sets: "3", reps: "Max", category: "Chest & Triceps"}] },
+                    { title: "Deficit Pushups & Heavy DB Press", focus: "Full Push Pump", kbTitle: "20-30 Min KB Overhead Complex", kbFocus: "KB Windmills, Halos & Push Press Complex", gym: [{name: "Heavy Dumbbell Flat Bench", sets: "4", reps: "6-8", category: "Chest"}, {name: "Standing Barbell Push Press", sets: "3", reps: "6", category: "Delts (Explosive)"}, {name: "Weighted Deficit Pushups", sets: "3", reps: "12-15", category: "Chest"}, {name: "Tricep Diamond Pushups", sets: "3", reps: "15", category: "Triceps"}] }
+                ],
+                // Day 2 Type: Lower Body Quad & Glute + KB
+                [
+                    { title: "Barbell Back Squats & RDLs", focus: "Quads & Glutes", kbTitle: "20-30 Min KB Goblet Squat & Lunges", kbFocus: "KB Goblet Squats, Lunges & Heavy Swings", gym: [{name: "Barbell Back Squat", sets: "4", reps: "6", category: "Quads & Glutes"}, {name: "Romanian DB Deadlift", sets: "3", reps: "8-10", category: "Hamstrings & Glutes"}, {name: "Leg Press", sets: "3", reps: "12", category: "Quads"}, {name: "Seated Calf Raises", sets: "4", reps: "15", category: "Calves"}] },
+                    { title: "Front Squats & Bulgarian Splits", focus: "Quad Dominance & Balance", kbTitle: "20-30 Min KB Clean-to-Squat AMRAP", kbFocus: "KB Double Cleans, Front Squats & Sweeps", gym: [{name: "Barbell Front Squat", sets: "4", reps: "6-8", category: "Quads & Core"}, {name: "Bulgarian Split Squats (DB)", sets: "3", reps: "8-10 / leg", category: "Quads & Glutes"}, {name: "Leg Extensions", sets: "3", reps: "12-15", category: "Quad Isolation"}, {name: "Standing Calf Raises", sets: "4", reps: "15", category: "Calves"}] },
+                    { title: "Hack Squat & Hip Thrust Strength", focus: "Glute Power & Quads", kbTitle: "20-30 Min KB Lunge Ladder", kbFocus: "KB Overhead Lunges, Step-ups & Swings", gym: [{name: "Hack Squat / Heavy Leg Press", sets: "4", reps: "8", category: "Quads"}, {name: "Barbell Hip Thrusts", sets: "4", reps: "8-10", category: "Glutes"}, {name: "Walking Dumbbell Lunges", sets: "3", reps: "12 steps / leg", category: "Legs"}, {name: "Single-Leg Calf Raises", sets: "3", reps: "15", category: "Calves"}] },
+                    { title: "Box Squats & Leg Extension Burn", focus: "Quad Explosiveness", kbTitle: "20-30 Min KB Thruster & Leg Flow", kbFocus: "KB Single-Arm Clean & Squat, Swings", gym: [{name: "Barbell Box Squats", sets: "4", reps: "5", category: "Quad Power"}, {name: "Goblet DB Step-ups", sets: "3", reps: "10 / leg", category: "Quads"}, {name: "Leg Extensions (Pause)", sets: "3", reps: "12-15", category: "Quads"}, {name: "Seated Calf Raises", sets: "4", reps: "20", category: "Calves"}] },
+                    { title: "Zercher Squats & DB Reverse Lunges", focus: "Core & Leg Strength", kbTitle: "20-30 Min KB Double Goblet Flow", kbFocus: "Double KB Squats, Lateral Lunges & Swings", gym: [{name: "Barbell Zercher / Back Squat", sets: "4", reps: "6-8", category: "Legs & Core"}, {name: "DB Reverse Lunges", sets: "3", reps: "10 / leg", category: "Glutes & Quads"}, {name: "Sissy Squats or Leg Press", sets: "3", reps: "12", category: "Quads"}, {name: "Donkey Calf Raises / Machine", sets: "4", reps: "15", category: "Calves"}] },
+                    { title: "Deficit Bulgarian Splits & Squat Machine", focus: "Quad Hypertrophy", kbTitle: "20-30 Min KB Quad & Glute Burnout", kbFocus: "KB Sumo Squats, Figure-8s & High Swings", gym: [{name: "Deficit Bulgarian Split Squat", sets: "4", reps: "8 / leg", category: "Quads & Glutes"}, {name: "Pendulum / Hack Squat", sets: "3", reps: "10", category: "Quads"}, {name: "DB Sumo Squats", sets: "3", reps: "12", category: "Inner Thighs & Glutes"}, {name: "Leg Press Calf Presses", sets: "4", reps: "15-20", category: "Calves"}] }
+                ],
+                // Day 3 Type: Full Body Explosive & Run
+                [
+                    { title: "Barbell Cleans & Sprint Intervals", focus: "Power & Cardio Engine", kbTitle: "20-30 Min KB Snatch & Sprint MetCon", kbFocus: "KB Snatches, High Pulls & Burpees", gym: [{name: "Power Cleans", sets: "5", reps: "3", category: "Explosive Full Body"}, {name: "Box Jumps", sets: "4", reps: "5", category: "Plyometrics"}, {name: "Dumbbell Push Press", sets: "3", reps: "8", category: "Power"}, {name: "Sprint / Treadmill Intervals", sets: "5 rounds", reps: "45 sec run / 30 sec rest", category: "Conditioning"}] },
+                    { title: "Push Press & Sled/Row Conditioning", focus: "Explosive Engine", kbTitle: "20-30 Min KB Cluster & Row Sprint", kbFocus: "KB Clusters, Swing Sprints & Mountain Climbers", gym: [{name: "Barbell Push Press", sets: "4", reps: "5", category: "Explosive Overhead"}, {name: "Kettlebell / DB Thrusters", sets: "3", reps: "10", category: "Full Body"}, {name: "Medicine Ball Slams", sets: "4", reps: "12", category: "Power"}, {name: "Rowing Ergometer Sprints", sets: "6 rounds", reps: "250m Row", category: "Cardio"}] },
+                    { title: "High Pulls & Plyo Box Jump Circuit", focus: "Speed & Power", kbTitle: "20-30 Min KB Metcon Engine Builder", kbFocus: "KB High Pulls, Clean Ladders & Sprints", gym: [{name: "Barbell High Pulls", sets: "4", reps: "5", category: "Full Body Power"}, {name: "Broad Jumps", sets: "4", reps: "5", category: "Plyometrics"}, {name: "Farmer's Walk", sets: "4", reps: "50 meters", category: "Grip & Core"}, {name: "Outdoor / Treadmill Run", sets: "15 mins", reps: "Tempo Run", category: "Cardio"}] },
+                    { title: "Hang Cleans & Shuttle Sprints", focus: "Athletic Power", kbTitle: "20-30 Min KB Full Body Blast", kbFocus: "KB Single-Arm Clean & Press, Jump Squats", gym: [{name: "Barbell Hang Cleans", sets: "4", reps: "4", category: "Explosive Power"}, {name: "DB Devil Presses", sets: "3", reps: "8", category: "Full Body Metcon"}, {name: "Depth Jumps", sets: "3", reps: "5", category: "Plyometrics"}, {name: "Shuttle Runs / Hill Sprints", sets: "6 rounds", reps: "30 sec max sprint", category: "Conditioning"}] },
+                    { title: "Snatch & Assault Bike Sprints", focus: "Max Work Capacity", kbTitle: "20-30 Min KB Cardio Sprint", kbFocus: "KB Snatches, Goblet Jump Squats & Plank Sweeps", gym: [{name: "Dumbbell / Barbell Snatch", sets: "4", reps: "4 / arm", category: "Full Body Explosive"}, {name: "Landmine Rotations", sets: "3", reps: "10 / side", category: "Rotational Power"}, {name: "Burpee Pull-ups", sets: "3", reps: "8-10", category: "Full Body"}, {name: "Assault Bike / Erg Sprints", sets: "8 rounds", reps: "20s work / 10s rest", category: "HIIT Cardio"}] },
+                    { title: "Kettlebell Complexes & 1-Mile Run", focus: "Endurance & Speed", kbTitle: "20-30 Min KB Man-Maker Flow", kbFocus: "KB Man-Makers, Swings & Thruster Ladder", gym: [{name: "Barbell Thrusters", sets: "4", reps: "6", category: "Full Body Explosive"}, {name: "Trap Bar Jump Squats", sets: "3", reps: "6", category: "Power"}, {name: "Weighted Carries (Yoke/DB)", sets: "4", reps: "40 meters", category: "Grip & Full Body"}, {name: "Timed 1-Mile Run or Row", sets: "1 round", reps: "Max effort mile", category: "Cardio Benchmark"}] }
+                ],
+                // Day 4 Type: Upper Body Pull + KB
+                [
+                    { title: "Heavy Barbell Rows & Lat Pulldowns", focus: "Back Thickness & Biceps", kbTitle: "20-30 Min KB Upper Pull Engine", kbFocus: "KB Renegade Rows, High Pulls & Halos", gym: [{name: "Barbell Bent-Over Row", sets: "4", reps: "6", category: "Back Thickness"}, {name: "Lat Pulldowns (Wide Grip)", sets: "3", reps: "8-10", category: "Lats"}, {name: "Face Pulls", sets: "4", reps: "15", category: "Rear Delts"}, {name: "Incline DB Bicep Curls", sets: "3", reps: "10-12", category: "Biceps"}] },
+                    { title: "Weighted Pull-Ups & T-Bar Rows", focus: "Lat Width & Biceps", kbTitle: "20-30 Min KB Clean & Pull Flow", kbFocus: "Single-Arm KB Cleans, High Pulls & Core", gym: [{name: "Weighted / Bodyweight Pull-Ups", sets: "4", reps: "6-8", category: "Lats (Width)"}, {name: "T-Bar Chest-Supported Rows", sets: "3", reps: "8-10", category: "Upper Back"}, {name: "Reverse Cable Flyes", sets: "3", reps: "12-15", category: "Rear Delts"}, {name: "EZ-Bar Preacher Curls", sets: "3", reps: "10-12", category: "Biceps"}] },
+                    { title: "Single-Arm DB Rows & Cable Pulldowns", focus: "Unilateral Back Strength", kbTitle: "20-30 Min KB Gorilla Row Flow", kbFocus: "KB Gorilla Rows, Swings & Bicep Holds", gym: [{name: "Heavy Single-Arm DB Row", sets: "4", reps: "8 / arm", category: "Lats & Back"}, {name: "Neutral Grip Cable Pulldown", sets: "3", reps: "10", category: "Lats"}, {name: "DB Rear Delt Flyes", sets: "3", reps: "12", category: "Rear Delts"}, {name: "Hammer Curls (Dumbbell)", sets: "3", reps: "10-12", category: "Biceps & Brachialis"}] },
+                    { title: "Meadows Rows & Lat Sweeps", focus: "Upper Back Density", kbTitle: "20-30 Min KB High Pull & Snatch Flow", kbFocus: "KB High Pulls, Clean-to-Press & Core", gym: [{name: "Meadows Landmine Rows", sets: "4", reps: "8 / side", category: "Upper Back"}, {name: "Straight-Arm Lat Pushdowns", sets: "3", reps: "12", category: "Lat Isolation"}, {name: "Band Face Pulls with Hold", sets: "3", reps: "15", category: "Rear Delts"}, {name: "Concentration DB Curls", sets: "3", reps: "12", category: "Biceps"}] },
+                    { title: "Seated Cable Rows & Chin-ups", focus: "Back Thickness & Arms", kbTitle: "20-30 Min KB Renegade Row Blast", kbFocus: "KB Renegade Rows, Swings & Halos", gym: [{name: "Seated Cable Rows (V-Bar)", sets: "4", reps: "8-10", category: "Mid Back"}, {name: "Underhand Chin-ups", sets: "3", reps: "8-10", category: "Lats & Biceps"}, {name: "Chest-Supported DB Rows", sets: "3", reps: "10", category: "Upper Back"}, {name: "Cable Rope Bicep Curls", sets: "3", reps: "12-15", category: "Biceps"}] },
+                    { title: "Yates Rows & Reverse Flyes", focus: "Posterior Upper Body", kbTitle: "20-30 Min KB Pull & Grip Conditioning", kbFocus: "Heavy KB Swings, High Pulls & Carry Hold", gym: [{name: "Underhand Yates Barbell Rows", sets: "4", reps: "6-8", category: "Lower Lats & Back"}, {name: "Wide Grip Lat Pulldown", sets: "3", reps: "10-12", category: "Lats"}, {name: "Pec Deck Reverse Flyes", sets: "4", reps: "15", category: "Rear Delts"}, {name: "Barbell Drag Curls", sets: "3", reps: "10-12", category: "Biceps"}] }
+                ],
+                // Day 5 Type: Posterior Chain & Core + KB
+                [
+                    { title: "Barbell Deadlifts & Leg Curls", focus: "Heavy Hinge & Core", kbTitle: "20-30 Min KB Hinge & Swing Ladder", kbFocus: "Heavy Swings, Single-Leg KB Deadlifts & Planks", gym: [{name: "Conventional Barbell Deadlift", sets: "4", reps: "5", category: "Posterior Chain (Heavy)"}, {name: "Lying Leg Curls", sets: "3", reps: "10-12", category: "Hamstrings"}, {name: "Hanging Leg Raises", sets: "4", reps: "12-15", category: "Lower Core"}, {name: "Ab Wheel Rollouts", sets: "3", reps: "10-12", category: "Core Stability"}] },
+                    { title: "Sumo Deadlifts & Glute Ham Raises", focus: "Posterior Power", kbTitle: "20-30 Min KB Windmill & Hinge Flow", kbFocus: "KB Windmills, Swings & Turkish Get-Ups", gym: [{name: "Sumo Barbell Deadlift", sets: "4", reps: "5", category: "Glutes & Hinge"}, {name: "Glute Ham Raises or Nordic Curls", sets: "3", reps: "6-8", category: "Hamstrings"}, {name: "Cable Woodchoppers", sets: "3", reps: "12 / side", category: "Obliques"}, {name: "Weighted Decline Sit-Ups", sets: "3", reps: "12", category: "Abs"}] },
+                    { title: "Dumbbell RDLs & Hip Thrusts", focus: "Hamstrings & Core Strength", kbTitle: "20-30 Min KB Turkish Get-Up Flow", kbFocus: "KB Turkish Get-ups, Swings & Halo Planks", gym: [{name: "Dumbbell Romanian Deadlift", sets: "4", reps: "8-10", category: "Hamstrings"}, {name: "Barbell Hip Thrusts", sets: "4", reps: "10", category: "Glutes"}, {name: "Captain's Chair Knee Raises", sets: "3", reps: "15", category: "Abs"}, {name: "Heavy Plank Holds", sets: "3", reps: "60 seconds", category: "Core"}] },
+                    { title: "Trap Bar Deadlifts & Seated Curls", focus: "Lower Back & Hamstrings", kbTitle: "20-30 Min KB Clean & Hinge Complex", kbFocus: "Double KB Cleans, Swings & Suitcase Carries", gym: [{name: "Trap Bar Deadlift", sets: "4", reps: "5-6", category: "Posterior Chain"}, {name: "Seated Hamstring Curls", sets: "3", reps: "12", category: "Hamstrings"}, {name: "Dragon Flags or Reverse Crunches", sets: "3", reps: "10", category: "Abs"}, {name: "Pallof Press (Cable/Band)", sets: "3", reps: "12 / side", category: "Anti-Rotation Core"}] },
+                    { title: "Deficit Deadlifts & Reverse Hyper", focus: "Posterior Chain Isolation", kbTitle: "20-30 Min KB Swing & Ab Circuit", kbFocus: "Heavy KB Swings, KB Sit-ups & Russian Twists", gym: [{name: "Deficit Barbell Deadlift", sets: "4", reps: "4-5", category: "Hinge & Back"}, {name: "Hyper Extensions (Weighted)", sets: "3", reps: "12", category: "Lower Back & Glutes"}, {name: "Hanging Toes-to-Bar", sets: "3", reps: "10-12", category: "Abs"}, {name: "Russian Twists (Med Ball/KB)", sets: "3", reps: "20 reps", category: "Obliques"}] },
+                    { title: "Single-Leg RDLs & Ab Wheel", focus: "Balance & Posterior Armor", kbTitle: "20-30 Min KB Hinge & Core Burnout", kbFocus: "Single-Arm KB Swings, Snatch-to-Windmill & Plank Sweeps", gym: [{name: "Single-Leg DB Romanian Deadlift", sets: "4", reps: "8 / leg", category: "Hamstring Stability"}, {name: "Barbell Good Mornings", sets: "3", reps: "10", category: "Lower Back & Hamstrings"}, {name: "Ab Wheel Rollouts", sets: "4", reps: "12", category: "Core"}, {name: "Suitcase Carries (Heavy DB)", sets: "3", reps: "40 meters / side", category: "Obliques & Core"}] }
+                ]
+            ];
+
+            let dayCounter = 1;
+            for (let cycle = 1; cycle <= 6; cycle++) {
+                for (let typeIdx = 0; typeIdx < 5; typeIdx++) {
+                    const variant = dayTemplates[typeIdx][cycle - 1];
+                    plan.push({
+                        dayNum: dayCounter,
+                        cycleNum: cycle,
+                        title: `Day ${dayCounter}: ${variant.title}`,
+                        focus: `Cycle ${cycle} • ${variant.focus}`,
+                        kbSession: {
+                            title: variant.kbTitle,
+                            duration: "20-30 Mins",
+                            focus: variant.kbFocus,
+                            link: `https://www.youtube.com/results?search_query=${encodeURIComponent(variant.kbTitle)}`
+                        },
+                        gymSession: variant.gym
+                    });
+                    dayCounter++;
+                }
+            }
+            return plan;
+        }
+
+        // Active Application State
+        const defaultWorkoutPlan = generate30DayPlan();
+        let workoutPlan = JSON.parse(localStorage.getItem('hybridGrind_v4_plan')) || JSON.parse(JSON.stringify(defaultWorkoutPlan));
+        let activeCycleIndex = 0; // 0 to 5 (Cycle 1 to 6)
+        let activeDayIndex = parseInt(localStorage.getItem('hybridGrind_activeDayIndex')) || 0; // 0 to 29
+        let activeTab = 'workout'; // 'workout', 'calendar', or 'history'
+        
+        let userProgress = JSON.parse(localStorage.getItem('hybridGrind_v4_progress')) || {
+            completedDays: [], // array of dayNums, e.g. [1, 2, 3]
+            completedDates: {}, // map of ISO YYYY-MM-DD -> dayNum
             weightLogs: [],
             notes: ''
         };
 
+        // Align activeCycleIndex with activeDayIndex on startup
+        activeCycleIndex = Math.floor(activeDayIndex / 5);
+
         // DOM Elements
-        const dayTabsContainer = document.getElementById('dayTabsContainer');
-        const workoutDetailsCard = document.getElementById('workoutDetailsCard');
+        const navWorkoutTab = document.getElementById('navWorkoutTab');
+        const navCalendarTab = document.getElementById('navCalendarTab');
+        const navHistoryTab = document.getElementById('navHistoryTab');
+
         const workoutViewSection = document.getElementById('workoutViewSection');
-        const historyViewSection = document.getElementById('historyViewSection');
         const calendarViewSection = document.getElementById('calendarViewSection');
-        const viewWorkoutBtn = document.getElementById('viewWorkoutBtn');
-        const viewHistoryBtn = document.getElementById('viewHistoryBtn');
-        const viewCalendarBtn = document.getElementById('viewCalendarBtn');
+        const historyViewSection = document.getElementById('historyViewSection');
+
+        const dayTabsContainer = document.getElementById('dayTabsContainer');
+        const cycleButtonsContainer = document.getElementById('cycleButtonsContainer');
+        const calendarGridContainer = document.getElementById('calendarGridContainer');
+        const calendarStatsBadge = document.getElementById('calendarStatsBadge');
+        const workoutDetailsCard = document.getElementById('workoutDetailsCard');
+        
         const workoutNotes = document.getElementById('workoutNotes');
-        const resetDataBtn = document.getElementById('resetDataBtn');
         const resetPlanBtn = document.getElementById('resetPlanBtn');
+        
         const logSearchInput = document.getElementById('logSearchInput');
         const logsHistoryList = document.getElementById('logsHistoryList');
         const prHighlightsContainer = document.getElementById('prHighlightsContainer');
         const logCountBadge = document.getElementById('logCountBadge');
         
-        // Calendar Elements
-        const prevMonthBtn = document.getElementById('prevMonthBtn');
-        const nextMonthBtn = document.getElementById('nextMonthBtn');
-        const calendarMonthYear = document.getElementById('calendarMonthYear');
-        const calendarGrid = document.getElementById('calendarGrid');
-
-        let currentDate = new Date();
-        let currentMonth = currentDate.getMonth();
-        let currentYear = currentDate.getFullYear();
-
         const toast = document.getElementById('toast');
         const toastMsg = document.getElementById('toastMsg');
         
+        // Dashboard Banner Elements
+        const dashCurrentDay = document.getElementById('dashCurrentDay');
+        const dashCycleBadge = document.getElementById('dashCycleBadge');
+        const dashDayFocus = document.getElementById('dashDayFocus');
+        const dashDayTitle = document.getElementById('dashDayTitle');
+        const dashPercentText = document.getElementById('dashPercentText');
+        const dashProgressBar = document.getElementById('dashProgressBar');
+
         // Modal Elements
         const exerciseModal = document.getElementById('exerciseModal');
         const exerciseForm = document.getElementById('exerciseForm');
@@ -409,24 +435,23 @@
         const modalExReps = document.getElementById('modalExReps');
         const modalExCategory = document.getElementById('modalExCategory');
 
-        // Initializer
+        // App Initialization
         function initApp() {
+            renderDashboardBanner();
+            renderCalendarTracker();
+            renderCycleButtons();
             renderDayTabs();
             renderActiveWorkout();
             renderHistoryView();
-            renderCalendar();
 
             if (userProgress.notes) {
                 workoutNotes.value = userProgress.notes;
             }
 
-            // Listeners
-            viewWorkoutBtn.addEventListener('click', () => switchView('workout'));
-            viewHistoryBtn.addEventListener('click', () => switchView('history'));
-            viewCalendarBtn.addEventListener('click', () => switchView('calendar'));
-            
-            prevMonthBtn.addEventListener('click', () => changeMonth(-1));
-            nextMonthBtn.addEventListener('click', () => changeMonth(1));
+            // Navigation Tab Switch Listeners
+            navWorkoutTab.addEventListener('click', () => switchTab('workout'));
+            navCalendarTab.addEventListener('click', () => switchTab('calendar'));
+            navHistoryTab.addEventListener('click', () => switchTab('history'));
 
             workoutNotes.addEventListener('input', (e) => {
                 userProgress.notes = e.target.value;
@@ -435,66 +460,24 @@
 
             logSearchInput.addEventListener('input', renderHistoryView);
 
-            resetDataBtn.addEventListener('click', () => {
-                if (confirm("Are you sure you want to reset all logged weight history?")) {
-                    userProgress = { weightLogs: [], notes: '' };
-                    workoutNotes.value = '';
-                    saveProgress();
-                    renderActiveWorkout();
-                    renderHistoryView();
-                    renderCalendar();
-                    showToast("Progress logs reset!");
-                }
-            });
-
             resetPlanBtn.addEventListener('click', () => {
-                if (confirm("Reset exercise routine back to original default split?")) {
+                if (confirm("Reset all 30 days back to default routine variations?")) {
                     workoutPlan = JSON.parse(JSON.stringify(defaultWorkoutPlan));
                     saveWorkoutPlan();
                     renderActiveWorkout();
-                    showToast("Routine reset to defaults!");
+                    showToast("30-Day routine reset to defaults!");
                 }
             });
 
             exerciseForm.addEventListener('submit', handleExerciseFormSubmit);
         }
 
-        // Save Custom Workout Plan
         function saveWorkoutPlan() {
-            localStorage.setItem('hybridGrind_v3_plan', JSON.stringify(workoutPlan));
-        }
-
-        // View Switcher
-        function switchView(view) {
-            activeView = view;
-            
-            const activeClass = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-brand-red text-white shadow-md';
-            const inactiveClass = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-brand-card border border-brand-border text-gray-300 hover:text-white hover:border-gray-500';
-
-            workoutViewSection.classList.add('hidden');
-            historyViewSection.classList.add('hidden');
-            calendarViewSection.classList.add('hidden');
-            
-            viewWorkoutBtn.className = inactiveClass;
-            viewHistoryBtn.className = inactiveClass;
-            viewCalendarBtn.className = inactiveClass;
-
-            if (view === 'workout') {
-                workoutViewSection.classList.remove('hidden');
-                viewWorkoutBtn.className = activeClass;
-            } else if (view === 'history') {
-                historyViewSection.classList.remove('hidden');
-                viewHistoryBtn.className = activeClass;
-                renderHistoryView();
-            } else if (view === 'calendar') {
-                calendarViewSection.classList.remove('hidden');
-                viewCalendarBtn.className = activeClass;
-                renderCalendar();
-            }
+            localStorage.setItem('hybridGrind_v4_plan', JSON.stringify(workoutPlan));
         }
 
         function saveProgress() {
-            localStorage.setItem('hybridGrind_v2_progress', JSON.stringify(userProgress));
+            localStorage.setItem('hybridGrind_v4_progress', JSON.stringify(userProgress));
         }
 
         function showToast(msg) {
@@ -505,24 +488,162 @@
             }, 2500);
         }
 
+        // Tab Switching Logic
+        function switchTab(tab) {
+            activeTab = tab;
+            workoutViewSection.classList.add('hidden');
+            calendarViewSection.classList.add('hidden');
+            historyViewSection.classList.add('hidden');
+
+            navWorkoutTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500';
+            navCalendarTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500';
+            navHistoryTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500';
+
+            if (tab === 'workout') {
+                workoutViewSection.classList.remove('hidden');
+                navWorkoutTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-red text-white shadow-md shadow-brand-red/20';
+            } else if (tab === 'calendar') {
+                calendarViewSection.classList.remove('hidden');
+                navCalendarTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-orange text-white shadow-md shadow-brand-orange/20';
+                renderCalendarTracker();
+            } else if (tab === 'history') {
+                historyViewSection.classList.remove('hidden');
+                navHistoryTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-accent text-brand-dark shadow-md shadow-brand-accent/20';
+                renderHistoryView();
+            }
+        }
+
+        // Render Dashboard Header Stats
+        function renderDashboardBanner() {
+            const currentPlan = workoutPlan[activeDayIndex];
+            const completedCount = userProgress.completedDays.length;
+            const percent = Math.round((completedCount / 30) * 100);
+
+            dashCurrentDay.textContent = currentPlan.dayNum;
+            dashCycleBadge.textContent = `Cycle ${currentPlan.cycleNum}`;
+            dashDayFocus.textContent = currentPlan.focus;
+            dashDayTitle.textContent = currentPlan.title;
+            dashPercentText.textContent = `${percent}% (${completedCount}/30 Days)`;
+            dashProgressBar.style.width = `${percent}%`;
+            calendarStatsBadge.textContent = `${completedCount} / 30 Days Finished (${percent}%)`;
+        }
+
+        // Render Completion-Only Monthly Calendar Grid View
+        function renderCalendarTracker() {
+            calendarGridContainer.innerHTML = '';
+            
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const todayDateNum = now.getDate();
+
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            document.getElementById('calendarMonthLabel').textContent = `${monthNames[month]} ${year}`;
+
+            const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0 = Sun, 1 = Mon, etc.
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Render leading empty offset cells for previous month padding
+            for (let e = 0; e < firstDayOfMonth; e++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'min-h-[75px] sm:min-h-[85px] p-2 rounded-xl bg-brand-dark/20 border border-brand-border/20 opacity-30 select-none';
+                calendarGridContainer.appendChild(emptyCell);
+            }
+
+            // Render actual monthly dates (1 to daysInMonth)
+            for (let dateNum = 1; dateNum <= daysInMonth; dateNum++) {
+                const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(dateNum).padStart(2, '0')}`;
+                const completedDayNum = userProgress.completedDates ? userProgress.completedDates[dateKey] : null;
+                const isCompleted = !!completedDayNum;
+                const isToday = dateNum === todayDateNum;
+
+                const dayCard = document.createElement('div');
+
+                dayCard.className = `min-h-[75px] sm:min-h-[85px] p-2.5 rounded-xl text-left flex flex-col justify-between border relative ${
+                    isCompleted
+                        ? 'bg-brand-accent/15 border-brand-accent/60 text-brand-accent shadow-sm'
+                        : isToday
+                            ? 'bg-brand-dark border-brand-orange ring-1 ring-brand-orange text-white'
+                            : 'bg-brand-dark/50 border-brand-border/60 text-gray-400'
+                }`;
+
+                dayCard.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <span class="text-xs font-extrabold ${isToday ? 'text-brand-orange' : isCompleted ? 'text-brand-accent' : 'text-gray-400'}">${dateNum}</span>
+                        ${isCompleted 
+                            ? '<i class="fa-solid fa-circle-check text-brand-accent text-xs"></i>' 
+                            : isToday 
+                                ? '<span class="text-[9px] font-black uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-1 rounded">Today</span>' 
+                                : ''
+                        }
+                    </div>
+                    <div class="my-1">
+                        ${isCompleted 
+                            ? `<span class="text-[10px] font-black uppercase text-brand-accent block">Day ${completedDayNum}</span>
+                               <span class="text-[9px] text-gray-300 font-medium line-clamp-1">Workout Done</span>`
+                            : `<span class="text-[10px] text-gray-600 font-medium block">--</span>`
+                        }
+                    </div>
+                `;
+
+                calendarGridContainer.appendChild(dayCard);
+            }
+        }
+
+        // Render Cycle Buttons (1 to 6)
+        function renderCycleButtons() {
+            cycleButtonsContainer.innerHTML = '';
+            for (let c = 0; c < 6; c++) {
+                const btn = document.createElement('button');
+                const isSelected = c === activeCycleIndex;
+                btn.className = `px-3 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
+                    isSelected 
+                        ? 'bg-brand-orange text-white shadow-md' 
+                        : 'bg-brand-dark border border-brand-border text-gray-400 hover:text-white hover:border-gray-500'
+                }`;
+                btn.textContent = `Cycle ${c + 1}`;
+                btn.addEventListener('click', () => {
+                    activeCycleIndex = c;
+                    activeDayIndex = c * 5;
+                    localStorage.setItem('hybridGrind_activeDayIndex', activeDayIndex);
+                    renderDashboardBanner();
+                    renderCycleButtons();
+                    renderDayTabs();
+                    renderActiveWorkout();
+                });
+                cycleButtonsContainer.appendChild(btn);
+            }
+        }
+
+        // Render Day Tabs for Active Cycle
         function renderDayTabs() {
             dayTabsContainer.innerHTML = '';
-            workoutPlan.forEach((plan, index) => {
+            const startDayIdx = activeCycleIndex * 5;
+            
+            for (let i = startDayIdx; i < startDayIdx + 5; i++) {
+                const plan = workoutPlan[i];
                 const btn = document.createElement('button');
-                const isActive = index === activeDayIndex;
-                btn.className = `px-4 py-2 rounded-xl text-xs font-bold uppercase transition flex items-center gap-2 whitespace-nowrap ${
+                const isActive = i === activeDayIndex;
+                const isCompleted = userProgress.completedDays.includes(plan.dayNum);
+
+                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 whitespace-nowrap ${
                     isActive 
                         ? 'bg-gradient-to-r from-brand-red to-brand-orange text-white shadow-lg shadow-brand-red/30' 
-                        : 'bg-brand-dark text-gray-400 border border-brand-border hover:border-gray-600 hover:text-white'
+                        : isCompleted 
+                            ? 'bg-brand-dark text-brand-accent border border-brand-accent/40'
+                            : 'bg-brand-dark text-gray-400 border border-brand-border hover:border-gray-600 hover:text-white'
                 }`;
-                btn.innerHTML = `<i class="fa-solid fa-dumbbell"></i> Day ${plan.dayNum}`;
+                btn.innerHTML = `${isCompleted ? '<i class="fa-solid fa-circle-check text-brand-accent"></i>' : '<i class="fa-solid fa-dumbbell"></i>'} Day ${plan.dayNum}`;
+                
                 btn.addEventListener('click', () => {
-                    activeDayIndex = index;
+                    activeDayIndex = i;
+                    localStorage.setItem('hybridGrind_activeDayIndex', activeDayIndex);
+                    renderDashboardBanner();
                     renderDayTabs();
                     renderActiveWorkout();
                 });
                 dayTabsContainer.appendChild(btn);
-            });
+            }
         }
 
         function getLatestLog(exName) {
@@ -533,83 +654,36 @@
         // Render Active Workout Plan Detail
         function renderActiveWorkout() {
             const plan = workoutPlan[activeDayIndex];
+            const isCompleted = userProgress.completedDays.includes(plan.dayNum);
 
             workoutDetailsCard.innerHTML = `
                 <!-- Day Header -->
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brand-border pb-5">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="bg-brand-red/20 text-brand-red border border-brand-red/30 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">Day ${plan.dayNum} Split</span>
+                            <span class="bg-brand-red/20 text-brand-red border border-brand-red/30 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">Day ${plan.dayNum} of 30</span>
                             <span class="text-xs text-gray-400 font-medium">${plan.focus}</span>
+                            ${isCompleted ? '<span class="bg-brand-accent/20 text-brand-accent border border-brand-accent/30 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase"><i class="fa-solid fa-check"></i> Completed</span>' : ''}
                         </div>
                         <h3 class="text-2xl font-black text-white tracking-tight">${plan.title}</h3>
                     </div>
                 </div>
 
-                <!-- PHASE 1: KETTLEBELL WORKOUT -->
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-base font-extrabold text-white flex items-center gap-2 uppercase tracking-wide">
-                            <span class="w-7 h-7 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xs border border-brand-orange/30">1</span>
-                            Phase 1: 20-30 Min KB Conditioning (YouTube Session)
-                        </h4>
-                        <span class="text-xs font-bold text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full border border-brand-orange/20">
-                            <i class="fa-regular fa-clock mr-1"></i> ${plan.kbSession.duration}
-                        </span>
-                    </div>
-
-                    <!-- Clean YouTube Workout Selector Card (No Error 153 IFrames) -->
-                    <div class="bg-brand-dark/70 border border-brand-border rounded-xl p-5 space-y-4">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brand-border/60 pb-4">
-                            <div class="space-y-1">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs font-bold text-brand-red uppercase tracking-wider flex items-center gap-1.5">
-                                        <i class="fa-brands fa-youtube text-sm"></i> YouTube Workout Launcher
-                                    </span>
-                                </div>
-                                <h5 class="text-base font-black text-white">${plan.kbSession.title}</h5>
-                                <p class="text-xs text-gray-300"><strong class="text-brand-orange">Focus Movements:</strong> ${plan.kbSession.focus}</p>
+                <!-- PHASE 1: COMPACT KETTLEBELL WORKOUT BANNER -->
+                <div class="bg-brand-dark/90 border border-brand-border/80 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-inner">
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <span class="w-8 h-8 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xs font-black border border-brand-orange/30 shrink-0">KB</span>
+                        <div class="truncate">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Phase 1 (20-30 Min)</span>
+                                <span class="text-[10px] text-brand-orange font-semibold">• ${plan.kbSession.focus}</span>
                             </div>
-                            <!-- Primary Direct Launch Button -->
-                            <a href="${plan.kbSession.link}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-red to-brand-orange hover:from-brand-orange hover:to-brand-red text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-brand-red/30 transition flex items-center justify-center gap-2 whitespace-nowrap">
-                                <i class="fa-brands fa-youtube text-lg"></i> Launch YouTube Routine <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </div>
-
-                        <!-- Quick Filter & Creator Search Tools -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                            <!-- Preset Quick Search Queries -->
-                            <div>
-                                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
-                                    <i class="fa-solid fa-bolt text-brand-orange mr-1"></i> Quick Preset Searches
-                                </label>
-                                <div class="flex flex-wrap gap-2">
-                                    <a href="https://www.youtube.com/results?search_query=20+min+full+body+kettlebell+workout" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-brand-card border border-brand-border hover:border-brand-orange/60 text-gray-300 hover:text-white text-[11px] transition flex items-center gap-1">
-                                        <i class="fa-solid fa-fire text-brand-red"></i> 20 Min Full Body
-                                    </a>
-                                    <a href="https://www.youtube.com/results?search_query=30+min+kettlebell+strength+flow" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-brand-card border border-brand-border hover:border-brand-orange/60 text-gray-300 hover:text-white text-[11px] transition flex items-center gap-1">
-                                        <i class="fa-solid fa-dumbbell text-brand-orange"></i> 30 Min Strength Flow
-                                    </a>
-                                    <a href="https://www.youtube.com/results?search_query=25+min+kettlebell+hiit+and+core" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-brand-card border border-brand-border hover:border-brand-orange/60 text-gray-300 hover:text-white text-[11px] transition flex items-center gap-1">
-                                        <i class="fa-solid fa-heart-pulse text-brand-accent"></i> 25 Min HIIT & Core
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Custom Creator / Keyword Search Box -->
-                            <div>
-                                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
-                                    <i class="fa-solid fa-magnifying-glass text-brand-red mr-1"></i> Search Custom Creator / Program
-                                </label>
-                                <div class="flex items-center gap-2">
-                                    <input type="text" id="ytCustomQuery_${plan.dayNum}" placeholder="e.g. Juice & Toya, Mark Wildman..." class="flex-1 bg-brand-card border border-brand-border rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-red">
-                                    <button onclick="launchCustomYTSearch(${plan.dayNum})" class="px-3.5 py-1.5 rounded-xl bg-brand-dark border border-brand-red/50 hover:bg-brand-red text-white text-xs font-bold transition flex items-center gap-1 whitespace-nowrap">
-                                        <i class="fa-solid fa-magnifying-glass"></i> Search
-                                    </button>
-                                </div>
-                            </div>
+                            <h5 class="text-xs font-black text-white truncate">${plan.kbSession.title}</h5>
                         </div>
                     </div>
+                    <a href="${plan.kbSession.link}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-3.5 py-2 rounded-lg bg-gradient-to-r from-brand-red to-brand-orange hover:from-brand-orange hover:to-brand-red text-white text-xs font-extrabold uppercase tracking-wider shadow-md shadow-brand-red/20 transition flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-brands fa-youtube text-sm"></i> Launch YouTube <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                    </a>
                 </div>
 
                 <!-- PHASE 2: TRADITIONAL GYM WORKOUT & EDIT CONTROLS -->
@@ -619,7 +693,6 @@
                             <span class="w-7 h-7 rounded-lg bg-brand-red/20 text-brand-red flex items-center justify-center text-xs border border-brand-red/30">2</span>
                             Phase 2: Gym Weight Session (~30 Mins)
                         </h4>
-                        <!-- Add Custom Exercise Button -->
                         <button onclick="openAddExerciseModal(${plan.dayNum})" class="px-3 py-1.5 rounded-lg bg-brand-dark border border-brand-orange/50 hover:border-brand-orange text-brand-orange text-xs font-bold transition flex items-center gap-1.5 self-start sm:self-auto">
                             <i class="fa-solid fa-plus"></i> Add New Exercise
                         </button>
@@ -637,7 +710,6 @@
                                 <div class="p-4 rounded-xl border bg-brand-dark/80 border-brand-border space-y-3">
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                         <div class="flex items-center gap-2">
-                                            <!-- Reorder buttons -->
                                             <div class="flex flex-col gap-0.5 text-gray-500">
                                                 <button onclick="moveExercise(${plan.dayNum}, ${exIdx}, -1)" ${exIdx === 0 ? 'disabled class="opacity-20"' : 'class="hover:text-white"'}>
                                                     <i class="fa-solid fa-chevron-up text-[10px]"></i>
@@ -650,12 +722,8 @@
                                             <div>
                                                 <div class="flex items-center gap-2">
                                                     <p class="text-sm font-bold text-white">${ex.name}</p>
-                                                    <!-- Edit & Delete inline buttons -->
                                                     <button onclick="openEditExerciseModal(${plan.dayNum}, ${exIdx})" class="text-gray-400 hover:text-brand-orange text-xs transition" title="Edit Exercise">
                                                         <i class="fa-solid fa-pen"></i>
-                                                    </button>
-                                                    <button onclick="deleteExercise(${plan.dayNum}, ${exIdx})" class="text-gray-400 hover:text-brand-red text-xs transition" title="Delete Exercise">
-                                                        <i class="fa-solid fa-trash-can"></i>
                                                     </button>
                                                 </div>
                                                 <span class="text-[11px] text-gray-400 font-medium">${ex.category || 'Gym Exercise'}</span>
@@ -670,7 +738,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- Quick Log Input Controls -->
+                                    <!-- Quick Log Input Controls (Retains values after logging) -->
                                     <div class="pt-2 border-t border-brand-border/60 flex items-center gap-2 flex-wrap sm:flex-nowrap">
                                         <div class="flex items-center gap-1.5 flex-1">
                                             <span class="text-xs text-gray-400 font-medium whitespace-nowrap">Weight (lbs):</span>
@@ -689,14 +757,58 @@
                         }).join('')}
                     </div>
                 </div>
+
+                <!-- COMPLETE DAY & ADVANCE BUTTON -->
+                <div class="pt-6 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-xs text-gray-400">
+                        ${isCompleted ? '<span class="text-brand-accent font-bold"><i class="fa-solid fa-check-double"></i> Day completed! Feel free to log more or advance.</span>' : 'Complete all phases and tap below to mark this day finished.'}
+                    </div>
+                    <button onclick="completeCurrentDay(${plan.dayNum})" class="w-full sm:w-auto px-8 py-3.5 rounded-xl ${isCompleted ? 'bg-brand-card border border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-brand-dark' : 'bg-gradient-to-r from-brand-accent to-emerald-400 text-brand-dark font-black shadow-lg shadow-brand-accent/20 hover:opacity-95'} text-sm font-black uppercase tracking-wider transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-trophy"></i> ${isCompleted ? 'Marked Complete (Click to Toggle)' : `Complete Day ${plan.dayNum} & Advance`}
+                    </button>
+                </div>
             `;
         }
 
-        // Open Modal to Add Exercise
+        // Complete Day & Default Next-Day Auto-Advance Workflow
+        window.completeCurrentDay = function(dayNum) {
+            const idx = userProgress.completedDays.indexOf(dayNum);
+            const now = new Date();
+            const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+            if (!userProgress.completedDates) {
+                userProgress.completedDates = {};
+            }
+
+            if (idx > -1) {
+                userProgress.completedDays.splice(idx, 1);
+                delete userProgress.completedDates[dateKey];
+                showToast(`Day ${dayNum} unmarked.`);
+            } else {
+                userProgress.completedDays.push(dayNum);
+                userProgress.completedDates[dateKey] = dayNum;
+                showToast(`🎉 Day ${dayNum} Completed! Progress Saved.`);
+                
+                if (dayNum < 30) {
+                    activeDayIndex = dayNum; // since array index for Day X is X
+                    activeCycleIndex = Math.floor(activeDayIndex / 5);
+                    localStorage.setItem('hybridGrind_activeDayIndex', activeDayIndex);
+                }
+            }
+
+            saveProgress();
+            renderDashboardBanner();
+            renderCalendarTracker();
+            renderCycleButtons();
+            renderDayTabs();
+            renderActiveWorkout();
+        };
+
+        // Modal Handlers & Exercise Editing Logic
         window.openAddExerciseModal = function(dayNum) {
             modalTitle.innerHTML = `<i class="fa-solid fa-plus text-brand-orange"></i> Add New Exercise`;
             modalDayNum.value = dayNum;
-            modalExIndex.value = "-1"; // -1 signals new exercise
+            modalExIndex.value = "-1";
             modalExName.value = "";
             modalExSets.value = "";
             modalExReps.value = "";
@@ -704,7 +816,6 @@
             exerciseModal.classList.remove('hidden');
         };
 
-        // Open Modal to Edit Existing Exercise
         window.openEditExerciseModal = function(dayNum, exIdx) {
             const dayObj = workoutPlan.find(d => d.dayNum === dayNum);
             const ex = dayObj.gymSession[exIdx];
@@ -723,7 +834,6 @@
             exerciseModal.classList.add('hidden');
         };
 
-        // Handle Add/Edit Form Submit
         function handleExerciseFormSubmit(e) {
             e.preventDefault();
             const dayNum = parseInt(modalDayNum.value);
@@ -738,11 +848,9 @@
             };
 
             if (exIdx === -1) {
-                // Add new
                 dayObj.gymSession.push(newExData);
                 showToast("New exercise added!");
             } else {
-                // Edit existing
                 dayObj.gymSession[exIdx] = newExData;
                 showToast("Exercise updated!");
             }
@@ -752,19 +860,6 @@
             renderActiveWorkout();
         }
 
-        // Delete Exercise
-        window.deleteExercise = function(dayNum, exIdx) {
-            const dayObj = workoutPlan.find(d => d.dayNum === dayNum);
-            const exName = dayObj.gymSession[exIdx].name;
-            if (confirm(`Remove "${exName}" from Day ${dayNum} routine?`)) {
-                dayObj.gymSession.splice(exIdx, 1);
-                saveWorkoutPlan();
-                renderActiveWorkout();
-                showToast("Exercise removed.");
-            }
-        };
-
-        // Reorder Exercise
         window.moveExercise = function(dayNum, exIdx, direction) {
             const dayObj = workoutPlan.find(d => d.dayNum === dayNum);
             const targetIdx = exIdx + direction;
@@ -778,7 +873,7 @@
             renderActiveWorkout();
         };
 
-        // Function to log weight for an exercise
+        // Log Weight & Reps per Exercise (Input values stay populated)
         window.saveExerciseLog = function(dayNum, exerciseName, weightInputId, repsInputId) {
             const weightVal = parseFloat(document.getElementById(weightInputId).value);
             const repsVal = parseInt(document.getElementById(repsInputId).value);
@@ -788,7 +883,6 @@
                 return;
             }
 
-            // Check if this is a PR
             const existingLogs = userProgress.weightLogs.filter(l => l.exerciseName === exerciseName);
             const maxPreviousWeight = existingLogs.reduce((max, l) => Math.max(max, l.weight), 0);
             const isPR = weightVal > maxPreviousWeight;
@@ -805,42 +899,30 @@
 
             userProgress.weightLogs.push(newLog);
             saveProgress();
-
+            
+            // Retain values in input boxes
             renderActiveWorkout();
-            if (activeView === 'calendar') renderCalendar();
-            if (activeView === 'history') renderHistoryView();
             showToast(isPR ? "🔥 NEW PERSONAL RECORD LOGGED!" : "Set successfully logged!");
         };
 
-        // Delete individual log entry
-        window.deleteLogEntry = function(logId) {
-            userProgress.weightLogs = userProgress.weightLogs.filter(l => l.id !== logId);
-            saveProgress();
-            renderHistoryView();
-            renderActiveWorkout();
-            if (activeView === 'calendar') renderCalendar();
-            showToast("Log entry removed.");
-        };
-
-        // Render History View & PR Highlights
         function renderHistoryView() {
             const searchTerm = logSearchInput.value.toLowerCase().trim();
-            const filteredLogs = userProgress.weightLogs.filter(log => 
-                log.exerciseName.toLowerCase().includes(searchTerm) || 
-                log.date.toLowerCase().includes(searchTerm)
+            const filteredLogs = userProgress.weightLogs.filter(l => 
+                l.exerciseName.toLowerCase().includes(searchTerm) || 
+                l.date.toLowerCase().includes(searchTerm) ||
+                `day ${l.dayNum}`.includes(searchTerm)
             ).reverse();
 
-            logCountBadge.textContent = `${userProgress.weightLogs.length} Total Sets Logged`;
+            logCountBadge.textContent = `${filteredLogs.length} Entry Logs`;
 
-            // Calculate Best PRs per exercise
+            // Compute PRs per exercise
             const prMap = {};
-            userProgress.weightLogs.forEach(log => {
-                if (!prMap[log.exerciseName] || log.weight > prMap[log.exerciseName].weight) {
-                    prMap[log.exerciseName] = log;
+            userProgress.weightLogs.forEach(l => {
+                if (!prMap[l.exerciseName] || l.weight > prMap[l.exerciseName].weight) {
+                    prMap[l.exerciseName] = l;
                 }
             });
 
-            // Render PR Highlights
             const prKeys = Object.keys(prMap);
             if (prKeys.length === 0) {
                 prHighlightsContainer.innerHTML = `<p class="text-xs text-gray-500 italic col-span-full">No PRs recorded yet. Log sets during workouts to track PRs.</p>`;
@@ -860,7 +942,6 @@
                 }).join('');
             }
 
-            // Render Log History List
             if (filteredLogs.length === 0) {
                 logsHistoryList.innerHTML = `<div class="p-6 text-center text-xs text-gray-500 border border-brand-border rounded-xl">No logs found matching your criteria.</div>`;
             } else {
@@ -883,94 +964,13 @@
                                 <span class="font-black text-brand-accent text-sm">${log.weight} lbs</span>
                                 <span class="text-[10px] text-gray-400 block">${log.reps} Reps</span>
                             </div>
-                            <button onclick="deleteLogEntry(${log.id})" class="text-gray-500 hover:text-brand-red transition">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
                         </div>
                     </div>
                 `).join('');
             }
         }
 
-        // Calendar Logic
-        function changeMonth(dir) {
-            currentMonth += dir;
-            if (currentMonth > 11) {
-                currentMonth = 0;
-                currentYear++;
-            } else if (currentMonth < 0) {
-                currentMonth = 11;
-                currentYear--;
-            }
-            renderCalendar();
-        }
-
-        function renderCalendar() {
-            calendarGrid.innerHTML = '';
-            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-            
-            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-            calendarMonthYear.textContent = `${monthNames[currentMonth]} ${currentYear}`;
-            
-            // Get unique dates from logs
-            const loggedDates = new Set(userProgress.weightLogs.map(log => log.date));
-            
-            // Blank days before start of month
-            for (let i = 0; i < firstDay; i++) {
-                const emptyDiv = document.createElement('div');
-                emptyDiv.className = 'aspect-square bg-transparent';
-                calendarGrid.appendChild(emptyDiv);
-            }
-            
-            const today = new Date();
-            const isCurrentMonth = today.getMonth() === currentMonth && today.getFullYear() === currentYear;
-            const currentDay = today.getDate();
-
-            for (let i = 1; i <= daysInMonth; i++) {
-                const dateStr = new Date(currentYear, currentMonth, i).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                const isLogged = loggedDates.has(dateStr);
-                const isToday = isCurrentMonth && i === currentDay;
-                
-                const dayDiv = document.createElement('div');
-                let classes = 'aspect-square rounded-xl flex items-center justify-center text-sm sm:text-base font-bold border transition-all duration-300 relative ';
-                
-                if (isLogged) {
-                    classes += 'bg-brand-orange/20 border-brand-orange text-brand-orange shadow-[0_0_10px_rgba(255,94,54,0.2)] cursor-pointer hover:bg-brand-orange/30';
-                    dayDiv.title = 'Workout Completed!';
-                } else if (isToday) {
-                    classes += 'bg-brand-dark border-brand-red text-white';
-                } else {
-                    classes += 'bg-brand-dark/50 border-brand-border text-gray-400';
-                }
-                
-                dayDiv.className = classes;
-                
-                dayDiv.innerHTML = `
-                    <span>${i}</span>
-                    ${isLogged ? '<i class="fa-solid fa-fire text-[8px] sm:text-[10px] absolute top-1 right-1 sm:top-1.5 sm:right-1.5 text-brand-orange"></i>' : ''}
-                `;
-                
-                calendarGrid.appendChild(dayDiv);
-            }
-        }
-
-        // Initialize App on DOM Load
         document.addEventListener('DOMContentLoaded', initApp);
-
-        // Custom YouTube Creator & Search Launcher Function
-        window.launchCustomYTSearch = function(dayNum) {
-            const inputEl = document.getElementById(`ytCustomQuery_${dayNum}`);
-            const query = inputEl ? inputEl.value.trim() : '';
-            
-            let searchUrl = "https://www.youtube.com/results?search_query=20+to+30+min+full+body+kettlebell+workout";
-            if (query.length > 0) {
-                const encodedQuery = encodeURIComponent(query + " kettlebell workout");
-                searchUrl = `https://www.youtube.com/results?search_query=${encodedQuery}`;
-            }
-            
-            window.open(searchUrl, '_blank', 'noopener,noreferrer');
-        };
     </script>
 </body>
 </html>
