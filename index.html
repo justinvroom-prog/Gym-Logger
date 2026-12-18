@@ -1,977 +1,1788 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hybrid Grind: 30-Day KB + Gym Workout Plan</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            red: '#FF2E4C',
-                            orange: '#FF5E36',
-                            dark: '#0D0E12',
-                            card: '#16181E',
-                            border: '#262933',
-                            accent: '#20E274',
-                            cyan: '#06B6D4'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strength 2027: 5-Day Split Workout Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              bg: '#0f172a',
+              card: '#1e293b',
+              purple: '#7c3aed',
+              indigo: '#6366f1',
+              blue: '#3b82f6'
             }
+          }
         }
-    </script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0D0E12;
-            color: #F3F4F6;
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #16181E;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #323644;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #FF2E4C;
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #FF2E4C 0%, #FF5E36 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes spinOnce {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spin-once {
+      animation: spinOnce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardFlash {
+      0% { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35); }
+      100% { border-color: #334155; box-shadow: none; }
+    }
+    .card-flash {
+      animation: cardFlash 0.65s ease-out;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
 </head>
-<body class="min-h-screen pb-12 antialiased selection:bg-brand-red selection:text-white">
+<body class="min-h-screen bg-[#0f172a] text-slate-100 pb-20">
 
-    <!-- Top Navigation / Brand Header -->
-    <header class="border-b border-brand-border bg-brand-dark/90 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-red to-brand-orange flex items-center justify-center text-white shadow-lg shadow-brand-red/30">
-                    <i class="fa-solid font-black text-xl fa-dumbbell"></i>
-                </div>
-                <div>
-                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight uppercase flex items-center gap-2">
-                        HYBRID <span class="gradient-text">30-DAY GRIND</span>
-                    </h1>
-                    <p class="text-[10px] sm:text-xs text-gray-400 font-medium">Justin's 6 Cycles × 5 Days Plan</p>
-                </div>
-            </div>
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-[#1e293b] border border-[#7c3aed]/70 text-slate-100 text-sm font-medium shadow-2xl flex items-center gap-2 transition-all">
+    <span class="w-2 h-2 rounded-full bg-[#6366f1]"></span>
+    <span id="toast-msg">Updated</span>
+  </div>
 
-            <!-- Top Level Navigation Tabs -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <button id="navWorkoutTab" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-red text-white shadow-md shadow-brand-red/20">
-                    <i class="fa-solid fa-bolt"></i> <span class="hidden sm:inline">Workout</span>
-                </button>
-                <button id="navCalendarTab" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500">
-                    <i class="fa-solid fa-calendar-check text-brand-orange"></i> <span class="hidden sm:inline">Monthly Calendar</span>
-                </button>
-                <button id="navHistoryTab" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500">
-                    <i class="fa-solid fa-chart-line text-brand-accent"></i> <span class="hidden sm:inline">Progress Log</span>
-                </button>
-                <button id="resetPlanBtn" title="Reset Exercises to Default 30-Day Routine" class="text-xs text-gray-400 hover:text-brand-orange transition p-2 rounded-xl border border-brand-border hover:border-brand-orange/50 bg-brand-card ml-1">
-                    <i class="fa-solid fa-rotate-left"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-
-        <!-- 30-DAY PROGRESS DASHBOARD BANNER -->
-        <div class="bg-brand-card border border-brand-border rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-4 w-full md:w-auto">
-                <div class="w-14 h-14 rounded-2xl bg-brand-dark border border-brand-border flex flex-col items-center justify-center font-black shrink-0">
-                    <span id="dashCurrentDay" class="text-xl text-brand-orange leading-none">1</span>
-                    <span class="text-[9px] text-gray-500 uppercase">OF 30</span>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span id="dashCycleBadge" class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-brand-red/20 text-brand-red border border-brand-red/30">Cycle 1</span>
-                        <span id="dashDayFocus" class="text-xs text-gray-400 font-medium">Upper Body Push & KB</span>
-                    </div>
-                    <h2 id="dashDayTitle" class="text-lg font-black text-white">Day 1: Heavy Bench & KB Push Press</h2>
-                </div>
-            </div>
-
-            <!-- Progress Bar & Quick Stats -->
-            <div class="w-full md:w-80 space-y-2">
-                <div class="flex justify-between text-xs">
-                    <span class="text-gray-400 font-medium">30-Day Completion</span>
-                    <span id="dashPercentText" class="font-bold text-brand-accent">0% (0/30 Days)</span>
-                </div>
-                <div class="w-full bg-brand-dark h-2.5 rounded-full overflow-hidden border border-brand-border">
-                    <div id="dashProgressBar" class="bg-gradient-to-r from-brand-orange to-brand-accent h-full transition-all duration-500" style="width: 0%"></div>
-                </div>
-            </div>
+  <!-- Top Header -->
+  <header class="relative bg-[#0f172a] border-b border-slate-800">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex flex-col items-center gap-2.5">
+        <!-- Centered Title -->
+        <div class="flex items-center justify-center gap-2.5 text-center">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7c3aed] via-[#6366f1] to-[#3b82f6] flex items-center justify-center shadow-lg shadow-[#7c3aed]/25 shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="text-center">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none text-white">Strength 2027</h1>
+            <p class="text-[11px] font-medium text-slate-400 mt-1">5-Day Split • Push / Pull / Lower / Upper / Lower</p>
+          </div>
         </div>
 
-        <!-- TAB 1: WORKOUT PLAN VIEW SECTION -->
-        <section id="workoutViewSection" class="space-y-6">
-            <!-- Cycle Filter & Day Tabs Selector -->
-            <div class="bg-brand-card border border-brand-border rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between flex-wrap gap-2 border-b border-brand-border/60 pb-3">
-                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-calendar-days text-brand-orange"></i> Select Cycle (1-6)
-                    </span>
-                    <div id="cycleButtonsContainer" class="flex gap-1.5 overflow-x-auto">
-                        <!-- Dynamic Cycle Selector Buttons (1 to 6) -->
-                    </div>
-                </div>
+        <!-- Balanced Controls Row -->
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <!-- Voice Narration Toggle -->
+          <button id="btn-voice-toggle" type="button" onclick="toggleVoiceNarration()" title="Toggle voice narration" aria-pressed="true"
+            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#7c3aed]/20 hover:bg-[#7c3aed]/30 border border-[#7c3aed]/50 text-violet-200 text-xs font-bold transition-all">
+            <svg id="voice-icon-on" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            <svg id="voice-icon-off" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/>
+            </svg>
+            <span id="voice-toggle-label" class="hidden sm:inline">Voice On</span>
+          </button>
 
-                <!-- 5 Days per Active Cycle -->
-                <div class="flex items-center gap-2 overflow-x-auto pb-1" id="dayTabsContainer">
-                    <!-- Dynamic Day Buttons rendered here -->
-                </div>
+          <!-- Reset & Shuffle Button -->
+          <button type="button" onclick="openResetStep1()" title="Reset all progress and shuffle exercises"
+            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#1e293b] hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/50 text-slate-200 hover:text-rose-300 text-xs font-bold transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span class="hidden sm:inline">Reset &amp; Shuffle</span>
+            <span class="sm:hidden">Reset</span>
+          </button>
+
+          <!-- Overall Progress Pill -->
+          <div class="flex items-center gap-2 bg-[#1e293b] border border-slate-700/80 rounded-xl px-2.5 py-1.5 shrink-0">
+            <div class="text-right">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold leading-none">Done</div>
+              <div id="overall-pct-text" class="text-sm font-extrabold text-[#6366f1] leading-tight">0%</div>
             </div>
-
-            <!-- Workout Content Card -->
-            <div id="workoutDetailsCard" class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-8">
-                <!-- Dynamically rendered active workout content -->
+            <div class="w-8 h-8 relative">
+              <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36">
+                <path class="text-slate-700" stroke-width="4" stroke="currentColor" fill="none"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path id="overall-ring" class="text-[#3b82f6] transition-all duration-500" stroke-width="4"
+                  stroke-dasharray="0, 100" stroke-linecap="round" stroke="currentColor" fill="none"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
             </div>
-        </section>
-
-        <!-- TAB 2: MONTHLY CALENDAR HABIT TRACKER TAB VIEW -->
-        <section id="calendarViewSection" class="hidden space-y-6">
-            <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-border pb-4">
-                    <div>
-                        <h2 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-days text-brand-orange"></i> Monthly Workout Calendar
-                        </h2>
-                        <p class="text-xs text-gray-400">Completion-focused calendar. Highlights completed workout dates only.</p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span id="calendarMonthLabel" class="text-xs font-bold text-white uppercase tracking-wider bg-brand-dark px-3 py-1.5 rounded-xl border border-brand-border">
-                            Current Month
-                        </span>
-                        <span id="calendarStatsBadge" class="text-xs font-mono font-bold text-brand-accent px-3 py-1.5 rounded-xl bg-brand-dark border border-brand-border">
-                            0 / 30 Days Finished (0%)
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Days of Week Header -->
-                <div class="grid grid-cols-7 gap-2 text-center text-[11px] font-black uppercase text-gray-400 tracking-wider">
-                    <div class="py-1 text-brand-red">Sun</div>
-                    <div class="py-1">Mon</div>
-                    <div class="py-1">Tue</div>
-                    <div class="py-1">Wed</div>
-                    <div class="py-1">Thu</div>
-                    <div class="py-1">Fri</div>
-                    <div class="py-1 text-brand-orange">Sat</div>
-                </div>
-                
-                <!-- True 7-Column Monthly Calendar Grid -->
-                <div id="calendarGridContainer" class="grid grid-cols-7 gap-2">
-                    <!-- Dynamic Month Calendar Days rendered here -->
-                </div>
-
-                <!-- Calendar Legend -->
-                <div class="flex items-center justify-center flex-wrap gap-4 pt-4 border-t border-brand-border/60 text-xs text-gray-400 font-medium">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded bg-brand-accent/20 border border-brand-accent"></span> Completed Workout Date
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded bg-brand-dark border border-brand-orange ring-1 ring-brand-orange"></span> Today's Date
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 3: WEIGHT & PROGRESS LOG HISTORY VIEW SECTION -->
-        <section id="historyViewSection" class="hidden space-y-6">
-            <div class="bg-brand-card border border-brand-border rounded-2xl p-6 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-border pb-4">
-                    <div>
-                        <h2 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
-                            <i class="fa-solid fa-book-bookmark text-brand-accent"></i> Weight & Progress History Log
-                        </h2>
-                        <p class="text-xs text-gray-400">Track PRs, saved weights, and personal records over time</p>
-                    </div>
-                    <div class="relative w-full sm:w-64">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-xs text-gray-500"></i>
-                        <input type="text" id="logSearchInput" placeholder="Filter by exercise or date..." class="w-full bg-brand-dark border border-brand-border rounded-xl pl-9 pr-3 py-2 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-accent transition">
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                        <i class="fa-solid fa-trophy text-brand-orange"></i> Recorded Best Lift PRs
-                    </h3>
-                    <div id="prHighlightsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
-                </div>
-
-                <div class="space-y-3">
-                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center justify-between">
-                        <span>All Recorded Sets</span>
-                        <span id="logCountBadge" class="text-brand-accent font-mono font-bold">0 Entry Logs</span>
-                    </h3>
-                    <div id="logsHistoryList" class="space-y-2"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- QUICK NOTES / JOURNAL SECTION -->
-        <section class="bg-brand-card border border-brand-border rounded-2xl p-6">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-clipboard-list text-brand-red"></i> General Training Notes & Strategy
-                </h2>
-                <span class="text-xs text-gray-400">Auto-saved to browser</span>
-            </div>
-            <textarea id="workoutNotes" rows="3" placeholder="Log overall body feeling, energy level, kettlebell weight progression..." class="w-full bg-brand-dark/90 border border-brand-border rounded-xl p-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-red transition resize-none"></textarea>
-        </section>
-    </main>
-
-    <!-- EXERCISE EDIT / ADD MODAL -->
-    <div id="exerciseModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-brand-card border border-brand-border rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-brand-border pb-3">
-                <h3 id="modalTitle" class="text-lg font-black text-white flex items-center gap-2">
-                    <i class="fa-solid fa-pen-to-square text-brand-orange"></i> Edit Exercise
-                </h3>
-                <button onclick="closeExerciseModal()" class="text-gray-400 hover:text-white transition text-lg">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            
-            <form id="exerciseForm" class="space-y-4">
-                <input type="hidden" id="modalDayNum">
-                <input type="hidden" id="modalExIndex">
-                
-                <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Exercise Name</label>
-                    <input type="text" id="modalExName" required placeholder="e.g. Incline Dumbbell Press" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-orange">
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Target Sets</label>
-                        <input type="text" id="modalExSets" required placeholder="e.g. 4" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-orange">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Target Reps / Time</label>
-                        <input type="text" id="modalExReps" required placeholder="e.g. 8 - 10" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-orange">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Category / Muscle Focus</label>
-                    <input type="text" id="modalExCategory" placeholder="e.g. Chest (Upper)" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-orange">
-                </div>
-
-                <div class="flex justify-end gap-3 pt-3 border-t border-brand-border">
-                    <button type="button" onclick="closeExerciseModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-dark border border-brand-border text-gray-300 hover:text-white">Cancel</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-brand-orange hover:bg-brand-red text-white transition shadow-lg shadow-brand-orange/20">
-                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
-                    </button>
-                </div>
-            </form>
+          </div>
         </div>
+      </div>
+
+      <!-- Two Clean Top-Level Navigation Tabs ONLY: Workout & Monthly Calendar -->
+      <nav class="mt-3 grid grid-cols-2 gap-1.5 bg-[#1e293b]/70 p-1 rounded-xl border border-slate-800">
+        <button id="tab-workout" type="button" onclick="switchTab('workout')"
+          class="py-2 px-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] text-white shadow-md shadow-[#7c3aed]/25">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h12M4 9v6M20 9v6M7 7v10M17 7v10" />
+          </svg>
+          Workout
+        </button>
+        <button id="tab-calendar" type="button" onclick="switchTab('calendar')"
+          class="py-2 px-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Monthly Calendar
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <!-- Global Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 bg-brand-red text-white px-5 py-3 rounded-xl shadow-2xl font-semibold text-sm transform translate-y-24 opacity-0 transition-all duration-300 flex items-center space-x-2 z-50">
-        <i class="fa-solid fa-circle-check"></i>
-        <span id="toastMsg">Progress saved!</span>
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+
+    <!-- ==================== WORKOUT VIEW ==================== -->
+    <section id="view-workout" class="space-y-4">
+
+      <!-- Cycle & Day Selector Card -->
+      <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="cycle-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#7c3aed]/20 text-violet-300 border border-[#7c3aed]/40">
+              Cycle 1 of 8
+            </span>
+            <span id="day-of-40-label" class="text-xs font-semibold text-slate-400">Day 1 of 40</span>
+          </div>
+          <span id="day-status-pill" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#3b82f6]/15 text-blue-300 border border-[#3b82f6]/40">
+            Completed
+          </span>
+        </div>
+
+        <!-- Cycle Quick Switcher (Cycles 1–8) -->
+        <div id="cycle-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1.5 mb-2"></div>
+
+        <!-- 5 Days in Current Cycle (Push / Pull / Lower / Upper / Lower) -->
+        <div id="day-pills" class="grid grid-cols-5 gap-1.5"></div>
+      </div>
+
+      <!-- Day Title & Focus Banner -->
+      <div class="flex items-start justify-between gap-3 px-0.5">
+        <div>
+          <h2 id="active-day-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Day 1: Push — Chest, Shoulders &amp; Triceps</h2>
+          <p id="active-day-subtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Cycle 1 • Mixed levels • 6 exercises</p>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="checked-count-badge" class="px-2.5 py-1 rounded-xl bg-[#1e293b] border border-slate-700/80 text-xs font-bold text-slate-200">
+            0 / 6 Done
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice Narration Player Section -->
+      <div id="narration-card" class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-lg bg-[#7c3aed]/20 border border-[#7c3aed]/40 flex items-center justify-center text-violet-300 shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-white tracking-tight">Voice Narration</span>
+                <span id="narration-status-pill" class="px-1.5 py-0.5 rounded-md bg-[#0f172a] border border-slate-700 text-[10px] font-bold uppercase tracking-wider text-slate-400">Ready</span>
+              </div>
+              <p id="narration-preview" class="text-[11px] text-slate-400 truncate">60s between sets • 2 min between exercises</p>
+            </div>
+          </div>
+          <span id="narration-time-inline" class="text-xs font-mono font-bold text-slate-300 shrink-0">0:00 / 0:00</span>
+        </div>
+
+        <!-- Clickable Progress / Scrub Bar -->
+        <div class="flex items-center gap-2.5">
+          <span id="narration-elapsed" class="text-[11px] font-mono font-semibold text-slate-400 w-9 text-left shrink-0">0:00</span>
+          <div id="narration-track" onclick="seekNarrationFromClick(event)" role="slider" aria-label="Narration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"
+            class="relative flex-1 h-2 bg-[#0f172a] rounded-full cursor-pointer overflow-hidden border border-slate-700/70">
+            <div id="narration-bar" class="absolute inset-y-0 left-0 bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] rounded-full transition-all duration-150" style="width: 0%;"></div>
+          </div>
+          <span id="narration-total" class="text-[11px] font-mono font-semibold text-slate-400 w-9 text-right shrink-0">0:00</span>
+        </div>
+
+        <!-- Transport Controls: -10s | Play / Pause | +10s -->
+        <div class="flex items-center justify-center gap-2.5 pt-0.5">
+          <button type="button" onclick="skipNarration(-10)" title="Rewind 10 seconds" aria-label="Rewind 10 seconds"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold transition-all active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12.5 8.5L9 12l3.5 3.5M6.5 12a5.5 5.5 0 1011 0 5.5 5.5 0 00-11 0z"/>
+            </svg>
+            -10s
+          </button>
+
+          <button id="btn-narration-play" type="button" onclick="toggleNarrationPlayPause()"
+            class="inline-flex items-center justify-center gap-1.5 min-w-[116px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] hover:opacity-95 active:scale-95 text-white text-xs font-extrabold shadow-md shadow-[#7c3aed]/25 transition-all">
+            <svg id="narration-play-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="narration-pause-icon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+            </svg>
+            <span id="narration-play-label">Play</span>
+          </button>
+
+          <button type="button" onclick="skipNarration(10)" title="Forward 10 seconds" aria-label="Forward 10 seconds"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold transition-all active:scale-95">
+            +10s
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.5 8.5L15 12l-3.5 3.5M6.5 12a5.5 5.5 0 1011 0 5.5 5.5 0 00-11 0z"/>
+            </svg>
+          </button>
+
+          <button type="button" onclick="testAudioOutput()" title="Test voice and chime audio"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold transition-all active:scale-95">
+            Test Audio
+          </button>
+        </div>
+        <div id="audio-diag" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5 text-center"></div>
+      </div>
+
+      <!-- Gym Exercises Header -->
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm sm:text-base font-extrabold text-white">Daily Exercises</h3>
+        </div>
+        <button type="button" onclick="openAddExerciseModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1e293b] hover:bg-slate-700/80 border border-slate-700 text-slate-100 text-xs font-bold transition-all">
+          <svg class="w-3.5 h-3.5 text-[#6366f1]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          Add Exercise
+        </button>
+      </div>
+
+      <!-- 6 Exercise Cards Container -->
+      <div id="exercise-list" class="space-y-2.5"></div>
+
+      <!-- Complete Day X & Advance Button -->
+      <div class="pt-3">
+        <button id="btn-complete-day" type="button" onclick="completeCurrentDay()"
+          class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] hover:opacity-95 active:scale-[0.99] text-white font-extrabold text-base shadow-xl shadow-[#7c3aed]/25 flex items-center justify-center gap-2 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+          <span id="complete-day-btn-text">Complete Day 1 &amp; Advance</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MONTHLY CALENDAR VIEW ==================== -->
+    <section id="view-calendar" class="hidden space-y-4">
+      <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 id="cal-month-title" class="text-xl font-extrabold text-white tracking-tight">December 2026</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Completion-only monthly log • No future scheduling</p>
+          </div>
+          <button type="button" onclick="jumpToCurrentMonth()"
+            class="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+            Today
+          </button>
+        </div>
+
+        <!-- Weekday Headers (Sun - Sat) -->
+        <div class="grid grid-cols-7 gap-1.5 text-center mb-2">
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Sun</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Mon</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Tue</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Wed</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Thu</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Fri</div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 py-1">Sat</div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <!-- Legend -->
+        <div class="mt-4 pt-3 border-t border-slate-700/80 flex flex-wrap items-center gap-4 text-xs text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-md bg-gradient-to-br from-[#7c3aed]/50 to-[#3b82f6]/50 border border-[#6366f1] inline-block"></span>
+            <span>Workout Completed</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-md bg-[#0f172a] border-2 border-[#3b82f6] inline-block"></span>
+            <span>Today</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stats Card -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-400">Program Days Completed</div>
+          <div id="cal-days-done" class="text-2xl font-extrabold text-white mt-1">0 / 40</div>
+        </div>
+        <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-400">Logged Calendar Dates</div>
+          <div id="cal-dates-done" class="text-2xl font-extrabold text-[#3b82f6] mt-1">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ADD / EDIT / REORDER MODAL (NO trash/delete button) ==================== -->
+  <div id="exercise-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#1e293b] border border-slate-700 rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-extrabold text-white">Edit Exercise</h3>
+        <button type="button" onclick="closeExerciseModal()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Exercise Name</label>
+          <input id="modal-name" type="text" placeholder="e.g., Dumbbell Bench Press"
+            class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Muscle Group (for Refresh cycling)</label>
+          <select id="modal-group"
+            class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]">
+            <option value="Glutes">Glutes</option>
+            <option value="Biceps">Biceps</option>
+            <option value="Chest">Chest</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Back">Back</option>
+            <option value="Quads">Quads</option>
+            <option value="Posterior Chain">Posterior Chain</option>
+            <option value="Triceps">Triceps</option>
+            <option value="Core">Core</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Sets</label>
+            <input id="modal-sets" type="number" min="1" max="10"
+              class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Reps</label>
+            <input id="modal-reps" type="text" placeholder="10-12"
+              class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Rest (sec)</label>
+            <input id="modal-rest" type="number" min="30" max="180" step="5"
+              class="w-full bg-[#0f172a] border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#6366f1]" />
+          </div>
+        </div>
+
+        <div id="modal-reorder-row" class="hidden pt-1 flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-300">Reorder Exercise</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="moveEditingExercise(-1)"
+              class="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+              ↑ Move Up
+            </button>
+            <button type="button" onclick="moveEditingExercise(1)"
+              class="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+              ↓ Move Down
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 pt-2">
+        <button type="button" onclick="closeExerciseModal()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-bold transition-all">
+          Cancel
+        </button>
+        <button type="button" onclick="saveExerciseModal()"
+          class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] hover:opacity-95 text-white text-sm font-extrabold shadow-lg shadow-[#7c3aed]/20 transition-all">
+          Save Exercise
+        </button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // Generator for 30 Distinct Days across 6 Cycles
-        function generate30DayPlan() {
-            const plan = [];
+  <!-- ==================== RESET & SHUFFLE: TWO-STEP DOUBLE CONFIRMATION ==================== -->
+  <!-- Step 1 -->
+  <div id="reset-modal-1" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#1e293b] border border-[#6366f1]/50 rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#7c3aed]/20 border border-[#7c3aed]/40 flex items-center justify-center shrink-0 text-violet-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#6366f1]">Step 1 of 2</span>
+          <h3 class="text-lg font-extrabold text-white mt-0.5">Reset Progress &amp; Shuffle Exercises?</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            All completed days and monthly calendar completions will be cleared, and fresh mixed-level exercises will be shuffled across all 40 days.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button type="button" onclick="closeResetModals()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-bold transition-all">
+          Cancel
+        </button>
+        <button type="button" onclick="openResetStep2()"
+          class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#3b82f6] hover:opacity-95 text-white text-sm font-extrabold transition-all">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
 
-            const dayTemplates = [
-                // Day 1 Type: Upper Body Push + KB
-                [
-                    { title: "Heavy Barbell Bench & KB Push Flow", focus: "Chest, Shoulders & KB Push", kbTitle: "20-30 Min KB Push Press & Clean Flow", kbFocus: "Clean & Push Press, KB Floor Press & Swings", gym: [{name: "Barbell Bench Press", sets: "4", reps: "6", category: "Chest (Heavy)"}, {name: "Standing Dumbbell OHP", sets: "3", reps: "8-10", category: "Shoulders"}, {name: "Incline DB Flyes", sets: "3", reps: "12", category: "Upper Chest"}, {name: "Tricep Rope Pushdowns", sets: "3", reps: "12-15", category: "Triceps"}] },
-                    { title: "Incline DB Press & Dips", focus: "Upper Chest & Delts", kbTitle: "20-30 Min KB Overhead Conditioning", kbFocus: "Single-Arm KB Press, Pushups & High Swings", gym: [{name: "Incline Dumbbell Bench Press", sets: "4", reps: "8-10", category: "Upper Chest"}, {name: "Weighted / Bodyweight Dips", sets: "3", reps: "10-12", category: "Lower Chest & Triceps"}, {name: "Cable Lateral Raises", sets: "4", reps: "12-15", category: "Side Delts"}, {name: "Skull Crushers (EZ-Bar)", sets: "3", reps: "10-12", category: "Triceps"}] },
-                    { title: "Strict Military Press & Landmine", focus: "Delts & Chest Hypertrophy", kbTitle: "20-30 Min KB Snatch & Push Ladder", kbFocus: "KB Snatches, Overhead Carry & Pushup Sweeps", gym: [{name: "Standing Barbell OHP", sets: "4", reps: "5-6", category: "Shoulders (Heavy)"}, {name: "Landmine Chest Press", sets: "3", reps: "10-12", category: "Inner Chest"}, {name: "Dumbbell Arnold Press", sets: "3", reps: "10", category: "Delts"}, {name: "Overhead DB Tricep Extension", sets: "3", reps: "12", category: "Triceps"}] },
-                    { title: "Pause Bench & DB Arnold Burn", focus: "Chest Explosiveness & Arms", kbTitle: "20-30 Min KB Thruster & Metcon Flow", kbFocus: "Double KB Thrusters, Goblet Cleans & Core", gym: [{name: "Pause Barbell Bench Press", sets: "4", reps: "5", category: "Chest (Power)"}, {name: "Seated DB Shoulder Press", sets: "3", reps: "8-10", category: "Shoulders"}, {name: "Cable Chest Flyes (High to Low)", sets: "3", reps: "12-15", category: "Lower Chest"}, {name: "Overhead Cable Tricep Extension", sets: "3", reps: "12", category: "Triceps"}] },
-                    { title: "Floor Press & Cable Chest Flyes", focus: "Chest Lockout & Delts", kbTitle: "20-30 Min KB Double Press Sprint", kbFocus: "KB Double Floor Press, Renegade Rows & Swings", gym: [{name: "Barbell Floor Press", sets: "4", reps: "6-8", category: "Chest & Triceps"}, {name: "DB Incline Press (Parallel Grip)", sets: "3", reps: "10", category: "Upper Chest"}, {name: "Upright Rows (EZ-Bar)", sets: "3", reps: "12", category: "Delts & Traps"}, {name: "Dips to Failure", sets: "3", reps: "Max", category: "Chest & Triceps"}] },
-                    { title: "Deficit Pushups & Heavy DB Press", focus: "Full Push Pump", kbTitle: "20-30 Min KB Overhead Complex", kbFocus: "KB Windmills, Halos & Push Press Complex", gym: [{name: "Heavy Dumbbell Flat Bench", sets: "4", reps: "6-8", category: "Chest"}, {name: "Standing Barbell Push Press", sets: "3", reps: "6", category: "Delts (Explosive)"}, {name: "Weighted Deficit Pushups", sets: "3", reps: "12-15", category: "Chest"}, {name: "Tricep Diamond Pushups", sets: "3", reps: "15", category: "Triceps"}] }
-                ],
-                // Day 2 Type: Lower Body Quad & Glute + KB
-                [
-                    { title: "Barbell Back Squats & RDLs", focus: "Quads & Glutes", kbTitle: "20-30 Min KB Goblet Squat & Lunges", kbFocus: "KB Goblet Squats, Lunges & Heavy Swings", gym: [{name: "Barbell Back Squat", sets: "4", reps: "6", category: "Quads & Glutes"}, {name: "Romanian DB Deadlift", sets: "3", reps: "8-10", category: "Hamstrings & Glutes"}, {name: "Leg Press", sets: "3", reps: "12", category: "Quads"}, {name: "Seated Calf Raises", sets: "4", reps: "15", category: "Calves"}] },
-                    { title: "Front Squats & Bulgarian Splits", focus: "Quad Dominance & Balance", kbTitle: "20-30 Min KB Clean-to-Squat AMRAP", kbFocus: "KB Double Cleans, Front Squats & Sweeps", gym: [{name: "Barbell Front Squat", sets: "4", reps: "6-8", category: "Quads & Core"}, {name: "Bulgarian Split Squats (DB)", sets: "3", reps: "8-10 / leg", category: "Quads & Glutes"}, {name: "Leg Extensions", sets: "3", reps: "12-15", category: "Quad Isolation"}, {name: "Standing Calf Raises", sets: "4", reps: "15", category: "Calves"}] },
-                    { title: "Hack Squat & Hip Thrust Strength", focus: "Glute Power & Quads", kbTitle: "20-30 Min KB Lunge Ladder", kbFocus: "KB Overhead Lunges, Step-ups & Swings", gym: [{name: "Hack Squat / Heavy Leg Press", sets: "4", reps: "8", category: "Quads"}, {name: "Barbell Hip Thrusts", sets: "4", reps: "8-10", category: "Glutes"}, {name: "Walking Dumbbell Lunges", sets: "3", reps: "12 steps / leg", category: "Legs"}, {name: "Single-Leg Calf Raises", sets: "3", reps: "15", category: "Calves"}] },
-                    { title: "Box Squats & Leg Extension Burn", focus: "Quad Explosiveness", kbTitle: "20-30 Min KB Thruster & Leg Flow", kbFocus: "KB Single-Arm Clean & Squat, Swings", gym: [{name: "Barbell Box Squats", sets: "4", reps: "5", category: "Quad Power"}, {name: "Goblet DB Step-ups", sets: "3", reps: "10 / leg", category: "Quads"}, {name: "Leg Extensions (Pause)", sets: "3", reps: "12-15", category: "Quads"}, {name: "Seated Calf Raises", sets: "4", reps: "20", category: "Calves"}] },
-                    { title: "Zercher Squats & DB Reverse Lunges", focus: "Core & Leg Strength", kbTitle: "20-30 Min KB Double Goblet Flow", kbFocus: "Double KB Squats, Lateral Lunges & Swings", gym: [{name: "Barbell Zercher / Back Squat", sets: "4", reps: "6-8", category: "Legs & Core"}, {name: "DB Reverse Lunges", sets: "3", reps: "10 / leg", category: "Glutes & Quads"}, {name: "Sissy Squats or Leg Press", sets: "3", reps: "12", category: "Quads"}, {name: "Donkey Calf Raises / Machine", sets: "4", reps: "15", category: "Calves"}] },
-                    { title: "Deficit Bulgarian Splits & Squat Machine", focus: "Quad Hypertrophy", kbTitle: "20-30 Min KB Quad & Glute Burnout", kbFocus: "KB Sumo Squats, Figure-8s & High Swings", gym: [{name: "Deficit Bulgarian Split Squat", sets: "4", reps: "8 / leg", category: "Quads & Glutes"}, {name: "Pendulum / Hack Squat", sets: "3", reps: "10", category: "Quads"}, {name: "DB Sumo Squats", sets: "3", reps: "12", category: "Inner Thighs & Glutes"}, {name: "Leg Press Calf Presses", sets: "4", reps: "15-20", category: "Calves"}] }
-                ],
-                // Day 3 Type: Full Body Explosive & Run
-                [
-                    { title: "Barbell Cleans & Sprint Intervals", focus: "Power & Cardio Engine", kbTitle: "20-30 Min KB Snatch & Sprint MetCon", kbFocus: "KB Snatches, High Pulls & Burpees", gym: [{name: "Power Cleans", sets: "5", reps: "3", category: "Explosive Full Body"}, {name: "Box Jumps", sets: "4", reps: "5", category: "Plyometrics"}, {name: "Dumbbell Push Press", sets: "3", reps: "8", category: "Power"}, {name: "Sprint / Treadmill Intervals", sets: "5 rounds", reps: "45 sec run / 30 sec rest", category: "Conditioning"}] },
-                    { title: "Push Press & Sled/Row Conditioning", focus: "Explosive Engine", kbTitle: "20-30 Min KB Cluster & Row Sprint", kbFocus: "KB Clusters, Swing Sprints & Mountain Climbers", gym: [{name: "Barbell Push Press", sets: "4", reps: "5", category: "Explosive Overhead"}, {name: "Kettlebell / DB Thrusters", sets: "3", reps: "10", category: "Full Body"}, {name: "Medicine Ball Slams", sets: "4", reps: "12", category: "Power"}, {name: "Rowing Ergometer Sprints", sets: "6 rounds", reps: "250m Row", category: "Cardio"}] },
-                    { title: "High Pulls & Plyo Box Jump Circuit", focus: "Speed & Power", kbTitle: "20-30 Min KB Metcon Engine Builder", kbFocus: "KB High Pulls, Clean Ladders & Sprints", gym: [{name: "Barbell High Pulls", sets: "4", reps: "5", category: "Full Body Power"}, {name: "Broad Jumps", sets: "4", reps: "5", category: "Plyometrics"}, {name: "Farmer's Walk", sets: "4", reps: "50 meters", category: "Grip & Core"}, {name: "Outdoor / Treadmill Run", sets: "15 mins", reps: "Tempo Run", category: "Cardio"}] },
-                    { title: "Hang Cleans & Shuttle Sprints", focus: "Athletic Power", kbTitle: "20-30 Min KB Full Body Blast", kbFocus: "KB Single-Arm Clean & Press, Jump Squats", gym: [{name: "Barbell Hang Cleans", sets: "4", reps: "4", category: "Explosive Power"}, {name: "DB Devil Presses", sets: "3", reps: "8", category: "Full Body Metcon"}, {name: "Depth Jumps", sets: "3", reps: "5", category: "Plyometrics"}, {name: "Shuttle Runs / Hill Sprints", sets: "6 rounds", reps: "30 sec max sprint", category: "Conditioning"}] },
-                    { title: "Snatch & Assault Bike Sprints", focus: "Max Work Capacity", kbTitle: "20-30 Min KB Cardio Sprint", kbFocus: "KB Snatches, Goblet Jump Squats & Plank Sweeps", gym: [{name: "Dumbbell / Barbell Snatch", sets: "4", reps: "4 / arm", category: "Full Body Explosive"}, {name: "Landmine Rotations", sets: "3", reps: "10 / side", category: "Rotational Power"}, {name: "Burpee Pull-ups", sets: "3", reps: "8-10", category: "Full Body"}, {name: "Assault Bike / Erg Sprints", sets: "8 rounds", reps: "20s work / 10s rest", category: "HIIT Cardio"}] },
-                    { title: "Kettlebell Complexes & 1-Mile Run", focus: "Endurance & Speed", kbTitle: "20-30 Min KB Man-Maker Flow", kbFocus: "KB Man-Makers, Swings & Thruster Ladder", gym: [{name: "Barbell Thrusters", sets: "4", reps: "6", category: "Full Body Explosive"}, {name: "Trap Bar Jump Squats", sets: "3", reps: "6", category: "Power"}, {name: "Weighted Carries (Yoke/DB)", sets: "4", reps: "40 meters", category: "Grip & Full Body"}, {name: "Timed 1-Mile Run or Row", sets: "1 round", reps: "Max effort mile", category: "Cardio Benchmark"}] }
-                ],
-                // Day 4 Type: Upper Body Pull + KB
-                [
-                    { title: "Heavy Barbell Rows & Lat Pulldowns", focus: "Back Thickness & Biceps", kbTitle: "20-30 Min KB Upper Pull Engine", kbFocus: "KB Renegade Rows, High Pulls & Halos", gym: [{name: "Barbell Bent-Over Row", sets: "4", reps: "6", category: "Back Thickness"}, {name: "Lat Pulldowns (Wide Grip)", sets: "3", reps: "8-10", category: "Lats"}, {name: "Face Pulls", sets: "4", reps: "15", category: "Rear Delts"}, {name: "Incline DB Bicep Curls", sets: "3", reps: "10-12", category: "Biceps"}] },
-                    { title: "Weighted Pull-Ups & T-Bar Rows", focus: "Lat Width & Biceps", kbTitle: "20-30 Min KB Clean & Pull Flow", kbFocus: "Single-Arm KB Cleans, High Pulls & Core", gym: [{name: "Weighted / Bodyweight Pull-Ups", sets: "4", reps: "6-8", category: "Lats (Width)"}, {name: "T-Bar Chest-Supported Rows", sets: "3", reps: "8-10", category: "Upper Back"}, {name: "Reverse Cable Flyes", sets: "3", reps: "12-15", category: "Rear Delts"}, {name: "EZ-Bar Preacher Curls", sets: "3", reps: "10-12", category: "Biceps"}] },
-                    { title: "Single-Arm DB Rows & Cable Pulldowns", focus: "Unilateral Back Strength", kbTitle: "20-30 Min KB Gorilla Row Flow", kbFocus: "KB Gorilla Rows, Swings & Bicep Holds", gym: [{name: "Heavy Single-Arm DB Row", sets: "4", reps: "8 / arm", category: "Lats & Back"}, {name: "Neutral Grip Cable Pulldown", sets: "3", reps: "10", category: "Lats"}, {name: "DB Rear Delt Flyes", sets: "3", reps: "12", category: "Rear Delts"}, {name: "Hammer Curls (Dumbbell)", sets: "3", reps: "10-12", category: "Biceps & Brachialis"}] },
-                    { title: "Meadows Rows & Lat Sweeps", focus: "Upper Back Density", kbTitle: "20-30 Min KB High Pull & Snatch Flow", kbFocus: "KB High Pulls, Clean-to-Press & Core", gym: [{name: "Meadows Landmine Rows", sets: "4", reps: "8 / side", category: "Upper Back"}, {name: "Straight-Arm Lat Pushdowns", sets: "3", reps: "12", category: "Lat Isolation"}, {name: "Band Face Pulls with Hold", sets: "3", reps: "15", category: "Rear Delts"}, {name: "Concentration DB Curls", sets: "3", reps: "12", category: "Biceps"}] },
-                    { title: "Seated Cable Rows & Chin-ups", focus: "Back Thickness & Arms", kbTitle: "20-30 Min KB Renegade Row Blast", kbFocus: "KB Renegade Rows, Swings & Halos", gym: [{name: "Seated Cable Rows (V-Bar)", sets: "4", reps: "8-10", category: "Mid Back"}, {name: "Underhand Chin-ups", sets: "3", reps: "8-10", category: "Lats & Biceps"}, {name: "Chest-Supported DB Rows", sets: "3", reps: "10", category: "Upper Back"}, {name: "Cable Rope Bicep Curls", sets: "3", reps: "12-15", category: "Biceps"}] },
-                    { title: "Yates Rows & Reverse Flyes", focus: "Posterior Upper Body", kbTitle: "20-30 Min KB Pull & Grip Conditioning", kbFocus: "Heavy KB Swings, High Pulls & Carry Hold", gym: [{name: "Underhand Yates Barbell Rows", sets: "4", reps: "6-8", category: "Lower Lats & Back"}, {name: "Wide Grip Lat Pulldown", sets: "3", reps: "10-12", category: "Lats"}, {name: "Pec Deck Reverse Flyes", sets: "4", reps: "15", category: "Rear Delts"}, {name: "Barbell Drag Curls", sets: "3", reps: "10-12", category: "Biceps"}] }
-                ],
-                // Day 5 Type: Posterior Chain & Core + KB
-                [
-                    { title: "Barbell Deadlifts & Leg Curls", focus: "Heavy Hinge & Core", kbTitle: "20-30 Min KB Hinge & Swing Ladder", kbFocus: "Heavy Swings, Single-Leg KB Deadlifts & Planks", gym: [{name: "Conventional Barbell Deadlift", sets: "4", reps: "5", category: "Posterior Chain (Heavy)"}, {name: "Lying Leg Curls", sets: "3", reps: "10-12", category: "Hamstrings"}, {name: "Hanging Leg Raises", sets: "4", reps: "12-15", category: "Lower Core"}, {name: "Ab Wheel Rollouts", sets: "3", reps: "10-12", category: "Core Stability"}] },
-                    { title: "Sumo Deadlifts & Glute Ham Raises", focus: "Posterior Power", kbTitle: "20-30 Min KB Windmill & Hinge Flow", kbFocus: "KB Windmills, Swings & Turkish Get-Ups", gym: [{name: "Sumo Barbell Deadlift", sets: "4", reps: "5", category: "Glutes & Hinge"}, {name: "Glute Ham Raises or Nordic Curls", sets: "3", reps: "6-8", category: "Hamstrings"}, {name: "Cable Woodchoppers", sets: "3", reps: "12 / side", category: "Obliques"}, {name: "Weighted Decline Sit-Ups", sets: "3", reps: "12", category: "Abs"}] },
-                    { title: "Dumbbell RDLs & Hip Thrusts", focus: "Hamstrings & Core Strength", kbTitle: "20-30 Min KB Turkish Get-Up Flow", kbFocus: "KB Turkish Get-ups, Swings & Halo Planks", gym: [{name: "Dumbbell Romanian Deadlift", sets: "4", reps: "8-10", category: "Hamstrings"}, {name: "Barbell Hip Thrusts", sets: "4", reps: "10", category: "Glutes"}, {name: "Captain's Chair Knee Raises", sets: "3", reps: "15", category: "Abs"}, {name: "Heavy Plank Holds", sets: "3", reps: "60 seconds", category: "Core"}] },
-                    { title: "Trap Bar Deadlifts & Seated Curls", focus: "Lower Back & Hamstrings", kbTitle: "20-30 Min KB Clean & Hinge Complex", kbFocus: "Double KB Cleans, Swings & Suitcase Carries", gym: [{name: "Trap Bar Deadlift", sets: "4", reps: "5-6", category: "Posterior Chain"}, {name: "Seated Hamstring Curls", sets: "3", reps: "12", category: "Hamstrings"}, {name: "Dragon Flags or Reverse Crunches", sets: "3", reps: "10", category: "Abs"}, {name: "Pallof Press (Cable/Band)", sets: "3", reps: "12 / side", category: "Anti-Rotation Core"}] },
-                    { title: "Deficit Deadlifts & Reverse Hyper", focus: "Posterior Chain Isolation", kbTitle: "20-30 Min KB Swing & Ab Circuit", kbFocus: "Heavy KB Swings, KB Sit-ups & Russian Twists", gym: [{name: "Deficit Barbell Deadlift", sets: "4", reps: "4-5", category: "Hinge & Back"}, {name: "Hyper Extensions (Weighted)", sets: "3", reps: "12", category: "Lower Back & Glutes"}, {name: "Hanging Toes-to-Bar", sets: "3", reps: "10-12", category: "Abs"}, {name: "Russian Twists (Med Ball/KB)", sets: "3", reps: "20 reps", category: "Obliques"}] },
-                    { title: "Single-Leg RDLs & Ab Wheel", focus: "Balance & Posterior Armor", kbTitle: "20-30 Min KB Hinge & Core Burnout", kbFocus: "Single-Arm KB Swings, Snatch-to-Windmill & Plank Sweeps", gym: [{name: "Single-Leg DB Romanian Deadlift", sets: "4", reps: "8 / leg", category: "Hamstring Stability"}, {name: "Barbell Good Mornings", sets: "3", reps: "10", category: "Lower Back & Hamstrings"}, {name: "Ab Wheel Rollouts", sets: "4", reps: "12", category: "Core"}, {name: "Suitcase Carries (Heavy DB)", sets: "3", reps: "40 meters / side", category: "Obliques & Core"}] }
-                ]
-            ];
+  <!-- Step 2 (Final Confirmation) -->
+  <div id="reset-modal-2" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#1e293b] border border-rose-500/50 rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center shrink-0 text-rose-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-400">Step 2 of 2 • Final Confirmation</span>
+          <h3 class="text-lg font-extrabold text-white mt-0.5">Are you completely sure?</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            This action cannot be undone. Your active day will reset to Cycle 1, Day 1 with a newly shuffled 40-day 5-day split (Push, Pull, Lower, Upper, Lower).
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button type="button" onclick="closeResetModals()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-bold transition-all">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmResetAndShuffle()"
+          class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold shadow-lg shadow-rose-600/25 transition-all">
+          Yes, Reset &amp; Shuffle
+        </button>
+      </div>
+    </div>
+  </div>
 
-            let dayCounter = 1;
-            for (let cycle = 1; cycle <= 6; cycle++) {
-                for (let typeIdx = 0; typeIdx < 5; typeIdx++) {
-                    const variant = dayTemplates[typeIdx][cycle - 1];
-                    plan.push({
-                        dayNum: dayCounter,
-                        cycleNum: cycle,
-                        title: `Day ${dayCounter}: ${variant.title}`,
-                        focus: `Cycle ${cycle} • ${variant.focus}`,
-                        kbSession: {
-                            title: variant.kbTitle,
-                            duration: "20-30 Mins",
-                            focus: variant.kbFocus,
-                            link: `https://www.youtube.com/results?search_query=${encodeURIComponent(variant.kbTitle)}`
-                        },
-                        gymSession: variant.gym
-                    });
-                    dayCounter++;
-                }
-            }
-            return plan;
+  <script>
+    // =========================================================================
+    // 1. STORAGE KEY
+    // =========================================================================
+    const STORAGE_KEY = 'strength_2027_v19_pplul_mixed';
+
+    // =========================================================================
+    // 2. BEGINNER-FRIENDLY MUSCLE GROUP POOLS (9 Muscle Groups)
+    // =========================================================================
+    function makeFormUrl(name) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(name + ' proper form tutorial')}`;
+    }
+
+    const MUSCLE_GROUP_POOLS = {
+      Glutes: [
+        { name: 'Barbell Hip Thrust', sets: 4, reps: '8-10', rest: 90, group: 'Glutes' },
+        { name: 'B-Stance Hip Thrust', sets: 3, reps: '10/leg', rest: 75, group: 'Glutes' },
+        { name: 'Kas Glute Bridge', sets: 3, reps: '12-15', rest: 60, group: 'Glutes' },
+        { name: 'Single-Leg Barbell RDL', sets: 3, reps: '8-10/leg', rest: 75, group: 'Glutes' },
+        { name: 'Heavy Cable Glute Kickbacks', sets: 3, reps: '12/leg', rest: 60, group: 'Glutes' },
+        { name: 'High Box Step-Ups (DB)', sets: 3, reps: '10/leg', rest: 75, group: 'Glutes' },
+        { name: 'Elevated Curtsy Lunges', sets: 3, reps: '10/leg', rest: 60, group: 'Glutes' },
+        { name: 'Dumbbell Sumo Squat', sets: 3, reps: '10-12', rest: 75, group: 'Glutes' },
+        { name: 'Seated Hip Abduction Machine', sets: 3, reps: '12-15', rest: 60, group: 'Glutes' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      Biceps: [
+        { name: 'Barbell Bicep Curls', sets: 3, reps: '8-10', rest: 75, group: 'Biceps' },
+        { name: 'Bayesian Cable Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'EZ-Bar Spider Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Incline Dumbbell Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'EZ-Bar Preacher Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Heavy Dumbbell Hammer Curls', sets: 3, reps: '8-12', rest: 60, group: 'Biceps' },
+        { name: 'Barbell Drag Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Zottman Curls', sets: 3, reps: '10-12', rest: 60, group: 'Biceps' },
+        { name: 'Cable Rope Hammer Curls', sets: 3, reps: '12', rest: 45, group: 'Biceps' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      Chest: [
+        { name: 'Barbell Bench Press', sets: 4, reps: '6-8', rest: 120, group: 'Chest' },
+        { name: 'Incline Barbell Bench Press', sets: 4, reps: '6-10', rest: 90, group: 'Chest' },
+        { name: 'Weighted Chest Dips', sets: 3, reps: '8-10', rest: 90, group: 'Chest' },
+        { name: 'Incline Dumbbell Press', sets: 3, reps: '8-12', rest: 75, group: 'Chest' },
+        { name: 'Spoto Press (Paused Bench)', sets: 3, reps: '6-8', rest: 90, group: 'Chest' },
+        { name: 'Low-to-High Cable Flyes', sets: 3, reps: '12-15', rest: 60, group: 'Chest' },
+        { name: 'Flat Dumbbell Press', sets: 3, reps: '8-12', rest: 75, group: 'Chest' },
+        { name: 'Decline Dumbbell Press', sets: 3, reps: '10-12', rest: 75, group: 'Chest' },
+        { name: 'Pec Deck Machine Fly', sets: 3, reps: '12-15', rest: 60, group: 'Chest' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      Shoulders: [
+        { name: 'Standing Barbell Overhead Press', sets: 4, reps: '6-8', rest: 90, group: 'Shoulders' },
+        { name: 'Barbell Push Press', sets: 3, reps: '5-8', rest: 90, group: 'Shoulders' },
+        { name: 'Seated Arnold Press', sets: 3, reps: '8-12', rest: 75, group: 'Shoulders' },
+        { name: 'Cable Lateral Raises', sets: 3, reps: '12-15', rest: 45, group: 'Shoulders' },
+        { name: 'Rear Delt Cable Flyes', sets: 3, reps: '12-15', rest: 60, group: 'Shoulders' },
+        { name: 'Single-Arm Landmine Press', sets: 3, reps: '10/arm', rest: 60, group: 'Shoulders' },
+        { name: 'Cable Face Pulls', sets: 3, reps: '12-15', rest: 60, group: 'Shoulders' },
+        { name: 'Dumbbell Lateral Raises', sets: 3, reps: '12-15', rest: 45, group: 'Shoulders' },
+        { name: 'Wide-Grip Upright Row', sets: 3, reps: '10-12', rest: 60, group: 'Shoulders' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      Back: [
+        { name: 'Weighted Pull-Ups', sets: 4, reps: '6-8', rest: 90, group: 'Back' },
+        { name: 'Barbell Bent-Over Row', sets: 4, reps: '6-10', rest: 90, group: 'Back' },
+        { name: 'Pendlay Row', sets: 3, reps: '6-8', rest: 90, group: 'Back' },
+        { name: 'T-Bar Row', sets: 3, reps: '8-10', rest: 90, group: 'Back' },
+        { name: 'Meadows Row', sets: 3, reps: '8-10/side', rest: 75, group: 'Back' },
+        { name: 'Kroc Dumbbell Row', sets: 3, reps: '12/side', rest: 75, group: 'Back' },
+        { name: 'Weighted Chin-Ups', sets: 3, reps: '6-10', rest: 90, group: 'Back' },
+        { name: 'Chest-Supported Row Machine', sets: 3, reps: '10-12', rest: 60, group: 'Back' },
+        { name: 'Neutral-Grip Lat Pulldown', sets: 3, reps: '10-12', rest: 75, group: 'Back' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      Quads: [
+        { name: 'Barbell Back Squat', sets: 4, reps: '6-8', rest: 120, group: 'Quads' },
+        { name: 'Barbell Front Squat', sets: 4, reps: '6-8', rest: 120, group: 'Quads' },
+        { name: 'Hack Squat Machine', sets: 3, reps: '8-12', rest: 90, group: 'Quads' },
+        { name: 'Bulgarian Split Squats (DB)', sets: 3, reps: '8-10/leg', rest: 75, group: 'Quads' },
+        { name: 'Tempo Pause Squats', sets: 3, reps: '6-8', rest: 90, group: 'Quads' },
+        { name: 'Barbell Walking Lunges', sets: 3, reps: '10/leg', rest: 90, group: 'Quads' },
+        { name: 'Heels-Elevated Goblet Squat', sets: 3, reps: '10-12', rest: 75, group: 'Quads' },
+        { name: 'Leg Press', sets: 3, reps: '10-12', rest: 90, group: 'Quads' },
+        { name: 'Leg Extensions', sets: 3, reps: '12-15', rest: 60, group: 'Quads' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      'Posterior Chain': [
+        { name: 'Conventional Barbell Deadlift', sets: 4, reps: '5-6', rest: 120, group: 'Posterior Chain' },
+        { name: 'Barbell Romanian Deadlift', sets: 4, reps: '8-10', rest: 90, group: 'Posterior Chain' },
+        { name: 'Deficit Deadlift', sets: 3, reps: '5-6', rest: 120, group: 'Posterior Chain' },
+        { name: 'Stiff-Leg Barbell Deadlift', sets: 3, reps: '8-10', rest: 90, group: 'Posterior Chain' },
+        { name: 'Nordic Hamstring Curls', sets: 3, reps: '6-8', rest: 90, group: 'Posterior Chain' },
+        { name: 'Barbell Good Mornings', sets: 3, reps: '8-10', rest: 90, group: 'Posterior Chain' },
+        { name: 'Glute-Ham Raise (GHR)', sets: 3, reps: '8-10', rest: 75, group: 'Posterior Chain' },
+        { name: 'Seated Leg Curls', sets: 3, reps: '12-15', rest: 60, group: 'Posterior Chain' },
+        { name: 'Cable Pull-Throughs', sets: 3, reps: '12-15', rest: 60, group: 'Posterior Chain' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      Triceps: [
+        { name: 'Close-Grip Barbell Bench Press', sets: 3, reps: '6-10', rest: 90, group: 'Triceps' },
+        { name: 'EZ-Bar Skull Crushers', sets: 3, reps: '8-12', rest: 60, group: 'Triceps' },
+        { name: 'Weighted Parallel Bar Dips', sets: 3, reps: '8-10', rest: 90, group: 'Triceps' },
+        { name: 'Overhead Cable Tricep Extension', sets: 3, reps: '10-12', rest: 60, group: 'Triceps' },
+        { name: 'JM Press', sets: 3, reps: '8-10', rest: 75, group: 'Triceps' },
+        { name: 'Cross-Body Cable Tricep Extension', sets: 3, reps: '12/arm', rest: 60, group: 'Triceps' },
+        { name: 'Rope Tricep Pushdowns', sets: 3, reps: '12-15', rest: 45, group: 'Triceps' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) })),
+
+      Core: [
+        { name: 'Hanging Leg Raises', sets: 3, reps: '10-15', rest: 60, group: 'Core' },
+        { name: 'Ab Wheel Rollouts', sets: 3, reps: '8-12', rest: 60, group: 'Core' },
+        { name: 'Weighted Cable Crunches', sets: 3, reps: '12-15', rest: 60, group: 'Core' },
+        { name: 'Cable Woodchoppers', sets: 3, reps: '12/side', rest: 45, group: 'Core' },
+        { name: 'Suitcase Carries', sets: 3, reps: '30m/side', rest: 60, group: 'Core' },
+        { name: 'Dragon Flag Progression', sets: 3, reps: '6-8', rest: 75, group: 'Core' },
+        { name: 'L-Sit Hold', sets: 3, reps: '20-30s', rest: 60, group: 'Core' },
+        { name: 'Standing Cable Pallof Press', sets: 3, reps: '12/side', rest: 45, group: 'Core' }
+      ].map(e => ({ ...e, muscleGroup: e.group, formUrl: makeFormUrl(e.name) }))
+    };
+
+    function pickFromPool(group, usedNames, randomMode = false, offset = 0) {
+      const pool = MUSCLE_GROUP_POOLS[group] || MUSCLE_GROUP_POOLS.Core;
+      const list = randomMode ? [...pool].sort(() => Math.random() - 0.5) : pool;
+      for (let i = 0; i < list.length; i++) {
+        const item = list[randomMode ? i : (offset + i) % list.length];
+        if (!usedNames.has(item.name.toLowerCase())) {
+          usedNames.add(item.name.toLowerCase());
+          return { ...item };
         }
+      }
+      return { ...list[0] };
+    }
 
-        // Active Application State
-        const defaultWorkoutPlan = generate30DayPlan();
-        let workoutPlan = JSON.parse(localStorage.getItem('hybridGrind_v4_plan')) || JSON.parse(JSON.stringify(defaultWorkoutPlan));
-        let activeCycleIndex = 0; // 0 to 5 (Cycle 1 to 6)
-        let activeDayIndex = parseInt(localStorage.getItem('hybridGrind_activeDayIndex')) || 0; // 0 to 29
-        let activeTab = 'workout'; // 'workout', 'calendar', or 'history'
-        
-        let userProgress = JSON.parse(localStorage.getItem('hybridGrind_v4_progress')) || {
-            completedDays: [], // array of dayNums, e.g. [1, 2, 3]
-            completedDates: {}, // map of ISO YYYY-MM-DD -> dayNum
-            weightLogs: [],
-            notes: ''
+    // =========================================================================
+    // 3. 40-DAY 5-DAY HYBRID GRIND (8 Cycles × 5 Days: Push, Pull, Lower, Upper, Lower)
+    // =========================================================================
+    function generateProgram(randomShuffle = false) {
+      const days = [];
+      let dayNum = 1;
+
+      const templates = [
+        {
+          slot: 1,
+          title: 'Push — Chest, Shoulders & Triceps',
+          shortLabel: 'Push',
+          groups: ['Chest', 'Shoulders', 'Chest', 'Shoulders', 'Triceps', 'Core']
+        },
+        {
+          slot: 2,
+          title: 'Pull — Back & Biceps',
+          shortLabel: 'Pull',
+          groups: ['Back', 'Back', 'Biceps', 'Biceps', 'Shoulders', 'Core']
+        },
+        {
+          slot: 3,
+          title: 'Lower — Quads & Glutes',
+          shortLabel: 'Lower',
+          groups: ['Quads', 'Glutes', 'Quads', 'Posterior Chain', 'Glutes', 'Core']
+        },
+        {
+          slot: 4,
+          title: 'Upper — Balanced Upper Body',
+          shortLabel: 'Upper',
+          groups: ['Chest', 'Back', 'Shoulders', 'Biceps', 'Triceps', 'Back']
+        },
+        {
+          slot: 5,
+          title: 'Lower — Glutes & Posterior Chain',
+          shortLabel: 'Lower',
+          groups: ['Glutes', 'Posterior Chain', 'Quads', 'Glutes', 'Posterior Chain', 'Core']
+        }
+      ];
+
+      for (let cycle = 0; cycle < 8; cycle++) {
+        templates.forEach((tpl, tIdx) => {
+          const used = new Set();
+          const exercises = tpl.groups.map((grp, gIdx) =>
+            pickFromPool(grp, used, randomShuffle, cycle + tIdx * 2 + gIdx)
+          );
+          days.push({
+            day: dayNum++,
+            cycle: cycle + 1,
+            slot: tpl.slot,
+            title: tpl.title,
+            shortLabel: tpl.shortLabel,
+            exercises
+          });
+        });
+      }
+
+      return days;
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let state = {
+      activeTab: 'workout',
+      selectedDay: 1,
+      voiceEnabled: true,
+      completedDays: [],
+      completedDates: [],
+      checkedExercises: {},
+      program: generateProgram(false)
+    };
+
+    // Guided Workout Narration Timing Constants
+    const SET_WORK_SEC = 40;              // Time allotted per active set
+    const BETWEEN_SET_REST_SEC = 60;      // 60 seconds rest between sets
+    const BETWEEN_EXERCISE_REST_SEC = 120; // 2 minutes rest between exercises
+
+    let speechSeqId = 0;
+    let narrationState = {
+      status: 'ready', // 'ready' | 'playing' | 'paused' | 'finished'
+      segments: [],
+      totalSec: 0,
+      elapsedSec: 0,
+      lastSpokenSegIdx: -1,
+      lastTenSecWarnSegIdx: -1,
+      timerId: null
+    };
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
+    // Reliable Web Speech API + Web Audio API chime fallback
+    let cachedVoice = null;
+    let audioCtx = null;
+    let warnedSpeechFallback = false;
+    window._activeUtter = null;
+
+    function isSpeechSupported() {
+      return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+    }
+
+    function loadPreferredVoice() {
+      if (!isSpeechSupported()) return null;
+      try {
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return null;
+        cachedVoice =
+          voices.find(v => v.lang === 'en-US' && /natural|google|samantha|aria|jenny|alex/i.test(v.name)) ||
+          voices.find(v => v.lang === 'en-US') ||
+          voices.find(v => /^en/i.test(v.lang)) ||
+          voices[0];
+        return cachedVoice;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    if (isSpeechSupported()) {
+      try {
+        loadPreferredVoice();
+        window.speechSynthesis.onvoiceschanged = loadPreferredVoice;
+      } catch (e) {}
+    }
+
+    function unlockAudioContext() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setAudioDiag(msg) {
+      const el = document.getElementById('audio-diag');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+      } else {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function playChime(type = 'set') {
+      if (!state.voiceEnabled) return;
+      const ctx = unlockAudioContext();
+      if (!ctx) return;
+
+      const schedule = () => {
+        try {
+          const now = ctx.currentTime + 0.01;
+          const notes = type === 'done'
+            ? [[523.25, 0, 0.16], [659.25, 0.16, 0.16], [783.99, 0.32, 0.32]]
+            : type === 'warn'
+              ? [[880, 0, 0.12], [880, 0.16, 0.12]]
+              : type === 'rest'
+                ? [[523.25, 0, 0.18], [392.0, 0.18, 0.24]]
+                : [[440, 0, 0.14], [587.33, 0.14, 0.20]];
+          notes.forEach(([freq, offset, dur]) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + offset);
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.28, now + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + dur + 0.03);
+          });
+        } catch (e) {}
+      };
+
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(schedule).catch(() => {});
+      } else {
+        schedule();
+      }
+    }
+
+    function safeSpeak(text, chimeType = null) {
+      if (chimeType) playChime(chimeType);
+      if (!isSpeechSupported()) {
+        setAudioDiag('Speech API unavailable in this browser — using audio chimes instead.');
+        return;
+      }
+      try {
+        // Only cancel if actively speaking/pending (preserves user gesture on Safari/iOS/Chrome)
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        const voice = cachedVoice || loadPreferredVoice();
+        if (voice) utter.voice = voice;
+        utter.lang = (voice && voice.lang) ? voice.lang : 'en-US';
+        utter.rate = 0.98;
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+        utter.onstart = () => {
+          setAudioDiag('');
         };
+        utter.onerror = (ev) => {
+          const reason = ev && ev.error ? ev.error : 'blocked';
+          if (reason !== 'canceled' && reason !== 'interrupted') {
+            setAudioDiag(`Speech error: "${reason}" — check device volume/mute or open index.html directly in Chrome/Safari.`);
+          }
+        };
+        utter.onend = () => {
+          if (window._activeUtter === utter) window._activeUtter = null;
+        };
+        window._activeUtter = utter;
+        // Speak synchronously inside the user gesture handler
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        setAudioDiag('Speech blocked here — audio chimes active. Open index.html directly in your browser for voice.');
+      }
+    }
 
-        // Align activeCycleIndex with activeDayIndex on startup
-        activeCycleIndex = Math.floor(activeDayIndex / 5);
+    function testAudioOutput() {
+      if (!state.voiceEnabled) {
+        state.voiceEnabled = true;
+        saveState();
+        updateVoiceToggleUI();
+      }
+      playChime('set');
+      const voices = isSpeechSupported() ? (window.speechSynthesis.getVoices() || []) : [];
+      const speechOk = isSpeechSupported();
+      const ctxState = audioCtx ? audioCtx.state : 'unavailable';
+      setAudioDiag(`Testing chime (Audio: ${ctxState}) & voice (${speechOk ? voices.length + ' voices' : 'unsupported'})...`);
+      if (speechOk) {
+        safeSpeak('Audio test. Voice narration is working.', null);
+      }
+      showToast('Playing audio test');
+    }
 
-        // DOM Elements
-        const navWorkoutTab = document.getElementById('navWorkoutTab');
-        const navCalendarTab = document.getElementById('navCalendarTab');
-        const navHistoryTab = document.getElementById('navHistoryTab');
+    function buildWorkoutTimeline(dayObj) {
+      const segments = [];
+      let cursor = 0;
+      const exercises = dayObj.exercises || [];
 
-        const workoutViewSection = document.getElementById('workoutViewSection');
-        const calendarViewSection = document.getElementById('calendarViewSection');
-        const historyViewSection = document.getElementById('historyViewSection');
+      exercises.forEach((ex, exIdx) => {
+        const sets = Math.max(1, parseInt(ex.sets, 10) || 3);
+        const repsSpoken = String(ex.reps)
+          .replace('/leg', ' per leg')
+          .replace('/side', ' per side')
+          .replace('/arm', ' per arm')
+          .replace('-', ' to ');
 
-        const dayTabsContainer = document.getElementById('dayTabsContainer');
-        const cycleButtonsContainer = document.getElementById('cycleButtonsContainer');
-        const calendarGridContainer = document.getElementById('calendarGridContainer');
-        const calendarStatsBadge = document.getElementById('calendarStatsBadge');
-        const workoutDetailsCard = document.getElementById('workoutDetailsCard');
-        
-        const workoutNotes = document.getElementById('workoutNotes');
-        const resetPlanBtn = document.getElementById('resetPlanBtn');
-        
-        const logSearchInput = document.getElementById('logSearchInput');
-        const logsHistoryList = document.getElementById('logsHistoryList');
-        const prHighlightsContainer = document.getElementById('prHighlightsContainer');
-        const logCountBadge = document.getElementById('logCountBadge');
-        
-        const toast = document.getElementById('toast');
-        const toastMsg = document.getElementById('toastMsg');
-        
-        // Dashboard Banner Elements
-        const dashCurrentDay = document.getElementById('dashCurrentDay');
-        const dashCycleBadge = document.getElementById('dashCycleBadge');
-        const dashDayFocus = document.getElementById('dashDayFocus');
-        const dashDayTitle = document.getElementById('dashDayTitle');
-        const dashPercentText = document.getElementById('dashPercentText');
-        const dashProgressBar = document.getElementById('dashProgressBar');
+        for (let s = 1; s <= sets; s++) {
+          // Active set segment
+          const isFirstEver = exIdx === 0 && s === 1;
+          const isLastEver = exIdx === exercises.length - 1 && s === sets;
+          segments.push({
+            type: 'set',
+            exIdx,
+            setNum: s,
+            totalSets: sets,
+            start: cursor,
+            end: cursor + SET_WORK_SEC,
+            duration: SET_WORK_SEC,
+            label: `${ex.name} • Set ${s}/${sets} (${ex.reps})`,
+            speech: isFirstEver
+              ? `${ex.name}. Set 1 of ${sets}. ${repsSpoken}.`
+              : isLastEver
+                ? `Final exercise, ${ex.name}. Last set, set ${s} of ${sets}. ${repsSpoken}.`
+                : `${ex.name}. Set ${s} of ${sets}. ${repsSpoken}.`
+          });
+          cursor += SET_WORK_SEC;
 
-        // Modal Elements
-        const exerciseModal = document.getElementById('exerciseModal');
-        const exerciseForm = document.getElementById('exerciseForm');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalDayNum = document.getElementById('modalDayNum');
-        const modalExIndex = document.getElementById('modalExIndex');
-        const modalExName = document.getElementById('modalExName');
-        const modalExSets = document.getElementById('modalExSets');
-        const modalExReps = document.getElementById('modalExReps');
-        const modalExCategory = document.getElementById('modalExCategory');
-
-        // App Initialization
-        function initApp() {
-            renderDashboardBanner();
-            renderCalendarTracker();
-            renderCycleButtons();
-            renderDayTabs();
-            renderActiveWorkout();
-            renderHistoryView();
-
-            if (userProgress.notes) {
-                workoutNotes.value = userProgress.notes;
-            }
-
-            // Navigation Tab Switch Listeners
-            navWorkoutTab.addEventListener('click', () => switchTab('workout'));
-            navCalendarTab.addEventListener('click', () => switchTab('calendar'));
-            navHistoryTab.addEventListener('click', () => switchTab('history'));
-
-            workoutNotes.addEventListener('input', (e) => {
-                userProgress.notes = e.target.value;
-                saveProgress();
+          // Rest between sets (60s)
+          if (s < sets) {
+            segments.push({
+              type: 'rest_set',
+              exIdx,
+              setNum: s,
+              totalSets: sets,
+              start: cursor,
+              end: cursor + BETWEEN_SET_REST_SEC,
+              duration: BETWEEN_SET_REST_SEC,
+              label: `Rest 60s • Next: ${ex.name} Set ${s + 1}/${sets}`,
+              speech: `Rest 60 seconds before set ${s + 1} of ${ex.name}.`
             });
-
-            logSearchInput.addEventListener('input', renderHistoryView);
-
-            resetPlanBtn.addEventListener('click', () => {
-                if (confirm("Reset all 30 days back to default routine variations?")) {
-                    workoutPlan = JSON.parse(JSON.stringify(defaultWorkoutPlan));
-                    saveWorkoutPlan();
-                    renderActiveWorkout();
-                    showToast("30-Day routine reset to defaults!");
-                }
-            });
-
-            exerciseForm.addEventListener('submit', handleExerciseFormSubmit);
+            cursor += BETWEEN_SET_REST_SEC;
+          }
         }
 
-        function saveWorkoutPlan() {
-            localStorage.setItem('hybridGrind_v4_plan', JSON.stringify(workoutPlan));
+        // Rest between exercises (2 minutes / 120s), omitted after the very last exercise
+        if (exIdx < exercises.length - 1) {
+          const nextEx = exercises[exIdx + 1];
+          segments.push({
+            type: 'rest_exercise',
+            exIdx,
+            start: cursor,
+            end: cursor + BETWEEN_EXERCISE_REST_SEC,
+            duration: BETWEEN_EXERCISE_REST_SEC,
+            label: `Rest 2:00 • Next: ${nextEx.name}`,
+            speech: `${ex.name} complete. Rest 2 minutes. Next up: ${nextEx.name}.`
+          });
+          cursor += BETWEEN_EXERCISE_REST_SEC;
+        }
+      });
+
+      return { segments, totalSec: cursor };
+    }
+
+    function getSegmentAt(sec) {
+      const { segments } = narrationState;
+      if (!segments.length) return { idx: -1, seg: null, remaining: 0 };
+      const t = Math.max(0, Math.min(narrationState.totalSec - 0.001, sec));
+      for (let i = 0; i < segments.length; i++) {
+        if (t >= segments[i].start && t < segments[i].end) {
+          return { idx: i, seg: segments[i], remaining: Math.max(0, segments[i].end - sec) };
+        }
+      }
+      const last = segments[segments.length - 1];
+      return { idx: segments.length - 1, seg: last, remaining: 0 };
+    }
+
+    function clearNarrationTimer() {
+      if (narrationState.timerId !== null) {
+        clearInterval(narrationState.timerId);
+        narrationState.timerId = null;
+      }
+    }
+
+    function loadNarrationForActiveDay() {
+      const dayObj = getActiveDayObj();
+      const { segments, totalSec } = buildWorkoutTimeline(dayObj);
+      narrationState.segments = segments;
+      narrationState.totalSec = totalSec;
+      narrationState.elapsedSec = 0;
+      narrationState.lastSpokenSegIdx = -1;
+      narrationState.lastTenSecWarnSegIdx = -1;
+      narrationState.status = 'ready';
+      clearNarrationTimer();
+      updateNarrationUI();
+    }
+
+    function speakCueImmediate(text, chimeType = 'set') {
+      if (!state.voiceEnabled) return;
+      safeSpeak(text, chimeType);
+    }
+
+    function updateNarrationUI() {
+      const pill = document.getElementById('narration-status-pill');
+      const preview = document.getElementById('narration-preview');
+      const timeInline = document.getElementById('narration-time-inline');
+      const elapsedEl = document.getElementById('narration-elapsed');
+      const totalEl = document.getElementById('narration-total');
+      const bar = document.getElementById('narration-bar');
+      const track = document.getElementById('narration-track');
+      const playIcon = document.getElementById('narration-play-icon');
+      const pauseIcon = document.getElementById('narration-pause-icon');
+      const playLabel = document.getElementById('narration-play-label');
+      if (!pill) return;
+
+      const elapsed = Math.min(narrationState.elapsedSec, narrationState.totalSec);
+      const total = Math.max(1, narrationState.totalSec);
+      const pct = Math.min(100, Math.max(0, (elapsed / total) * 100));
+
+      elapsedEl.textContent = formatClock(elapsed);
+      totalEl.textContent = formatClock(narrationState.totalSec);
+      timeInline.textContent = `${formatClock(elapsed)} / ${formatClock(narrationState.totalSec)}`;
+      bar.style.width = `${pct.toFixed(1)}%`;
+      track.setAttribute('aria-valuenow', String(Math.round(pct)));
+
+      const { seg, remaining } = getSegmentAt(elapsed);
+      if (narrationState.status === 'ready') {
+        const firstEx = getActiveDayObj().exercises[0];
+        preview.textContent = firstEx
+          ? `Starts with ${firstEx.name} • 60s sets / 2m exercises`
+          : '60s between sets • 2 min between exercises';
+        pill.textContent = 'Ready';
+        pill.className = 'px-1.5 py-0.5 rounded-md bg-[#0f172a] border border-slate-700 text-[10px] font-bold uppercase tracking-wider text-slate-400';
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        playLabel.textContent = 'Play';
+      } else if (narrationState.status === 'finished') {
+        const lastEx = getActiveDayObj().exercises[getActiveDayObj().exercises.length - 1];
+        preview.textContent = lastEx ? `Finished ${lastEx.name} (last set complete)` : 'Workout narration complete';
+        pill.textContent = 'Done';
+        pill.className = 'px-1.5 py-0.5 rounded-md bg-[#3b82f6]/15 border border-[#3b82f6]/40 text-[10px] font-bold uppercase tracking-wider text-blue-300';
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        playLabel.textContent = 'Replay';
+      } else if (seg) {
+        preview.textContent = `${seg.label} (${formatClock(Math.ceil(remaining))} left)`;
+        if (narrationState.status === 'paused') {
+          pill.textContent = 'Paused';
+          pill.className = 'px-1.5 py-0.5 rounded-md bg-[#3b82f6]/20 border border-[#3b82f6]/50 text-[10px] font-bold uppercase tracking-wider text-blue-200';
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+          playLabel.textContent = 'Resume';
+        } else {
+          if (seg.type === 'set') {
+            pill.textContent = `Set ${seg.setNum}/${seg.totalSets}`;
+            pill.className = 'px-1.5 py-0.5 rounded-md bg-[#7c3aed]/25 border border-[#7c3aed]/60 text-[10px] font-bold uppercase tracking-wider text-violet-200';
+          } else if (seg.type === 'rest_set') {
+            pill.textContent = '60s Rest';
+            pill.className = 'px-1.5 py-0.5 rounded-md bg-[#3b82f6]/20 border border-[#3b82f6]/50 text-[10px] font-bold uppercase tracking-wider text-blue-200';
+          } else {
+            pill.textContent = '2m Rest';
+            pill.className = 'px-1.5 py-0.5 rounded-md bg-[#6366f1]/25 border border-[#6366f1]/60 text-[10px] font-bold uppercase tracking-wider text-indigo-200';
+          }
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          playLabel.textContent = 'Pause';
+        }
+      }
+    }
+
+    function stopSpeech() {
+      speechSeqId++;
+      clearNarrationTimer();
+      narrationState.status = 'ready';
+      narrationState.elapsedSec = 0;
+      narrationState.lastSpokenSegIdx = -1;
+      narrationState.lastTenSecWarnSegIdx = -1;
+      if (isSpeechSupported()) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      updateNarrationUI();
+    }
+
+    function startNarrationLoop(speakCurrentOnStart = true) {
+      if (!narrationState.segments.length) loadNarrationForActiveDay();
+      if (!narrationState.segments.length) return;
+
+      if (!state.voiceEnabled) {
+        state.voiceEnabled = true;
+        saveState();
+        updateVoiceToggleUI();
+      }
+
+      speechSeqId++;
+      const mySeq = speechSeqId;
+      clearNarrationTimer();
+      narrationState.status = 'playing';
+
+      const initInfo = getSegmentAt(narrationState.elapsedSec);
+      if (speakCurrentOnStart && initInfo.seg) {
+        narrationState.lastSpokenSegIdx = initInfo.idx;
+        speakCueImmediate(initInfo.seg.speech, initInfo.seg.type === 'set' ? 'set' : 'rest');
+      }
+      updateNarrationUI();
+
+      let lastTick = Date.now();
+      narrationState.timerId = setInterval(() => {
+        if (mySeq !== speechSeqId || narrationState.status !== 'playing') {
+          clearNarrationTimer();
+          return;
+        }
+        const now = Date.now();
+        const dt = (now - lastTick) / 1000;
+        lastTick = now;
+
+        narrationState.elapsedSec = Math.min(narrationState.totalSec, narrationState.elapsedSec + dt);
+
+        if (narrationState.elapsedSec >= narrationState.totalSec) {
+          clearNarrationTimer();
+          narrationState.status = 'finished';
+          updateNarrationUI();
+          speakCueImmediate('Last set complete. Great work!', 'done');
+          return;
         }
 
-        function saveProgress() {
-            localStorage.setItem('hybridGrind_v4_progress', JSON.stringify(userProgress));
+        const { idx, seg, remaining } = getSegmentAt(narrationState.elapsedSec);
+        if (seg && idx !== narrationState.lastSpokenSegIdx) {
+          narrationState.lastSpokenSegIdx = idx;
+          speakCueImmediate(seg.speech, seg.type === 'set' ? 'set' : 'rest');
+        } else if (
+          seg &&
+          seg.type !== 'set' &&
+          remaining <= 10 &&
+          remaining > 8.5 &&
+          narrationState.lastTenSecWarnSegIdx !== idx
+        ) {
+          narrationState.lastTenSecWarnSegIdx = idx;
+          speakCueImmediate('10 seconds left.', 'warn');
         }
 
-        function showToast(msg) {
-            toastMsg.textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 2500);
+        updateNarrationUI();
+      }, 250);
+    }
+
+    function toggleNarrationPlayPause() {
+      unlockAudioContext();
+      if (narrationState.status === 'playing') {
+        speechSeqId++;
+        clearNarrationTimer();
+        narrationState.status = 'paused';
+        if (isSpeechSupported()) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
         }
+        updateNarrationUI();
+      } else if (narrationState.status === 'paused') {
+        startNarrationLoop(true);
+      } else {
+        loadNarrationForActiveDay();
+        startNarrationLoop(true);
+      }
+    }
 
-        // Tab Switching Logic
-        function switchTab(tab) {
-            activeTab = tab;
-            workoutViewSection.classList.add('hidden');
-            calendarViewSection.classList.add('hidden');
-            historyViewSection.classList.add('hidden');
+    function skipNarration(deltaSec) {
+      if (!narrationState.segments.length) loadNarrationForActiveDay();
+      const targetSec = Math.max(0, Math.min(narrationState.totalSec, narrationState.elapsedSec + deltaSec));
+      const wasPlaying = narrationState.status === 'playing';
+      narrationState.elapsedSec = targetSec;
 
-            navWorkoutTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500';
-            navCalendarTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500';
-            navHistoryTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-card border border-brand-border text-gray-400 hover:text-white hover:border-gray-500';
-
-            if (tab === 'workout') {
-                workoutViewSection.classList.remove('hidden');
-                navWorkoutTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-red text-white shadow-md shadow-brand-red/20';
-            } else if (tab === 'calendar') {
-                calendarViewSection.classList.remove('hidden');
-                navCalendarTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-orange text-white shadow-md shadow-brand-orange/20';
-                renderCalendarTracker();
-            } else if (tab === 'history') {
-                historyViewSection.classList.remove('hidden');
-                navHistoryTab.className = 'px-3 sm:px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 bg-brand-accent text-brand-dark shadow-md shadow-brand-accent/20';
-                renderHistoryView();
-            }
+      if (targetSec >= narrationState.totalSec) {
+        speechSeqId++;
+        clearNarrationTimer();
+        narrationState.status = 'finished';
+        if (isSpeechSupported()) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
         }
+        updateNarrationUI();
+        return;
+      }
 
-        // Render Dashboard Header Stats
-        function renderDashboardBanner() {
-            const currentPlan = workoutPlan[activeDayIndex];
-            const completedCount = userProgress.completedDays.length;
-            const percent = Math.round((completedCount / 30) * 100);
+      const { idx } = getSegmentAt(targetSec);
+      const changedSeg = idx !== narrationState.lastSpokenSegIdx;
+      narrationState.lastTenSecWarnSegIdx = -1;
 
-            dashCurrentDay.textContent = currentPlan.dayNum;
-            dashCycleBadge.textContent = `Cycle ${currentPlan.cycleNum}`;
-            dashDayFocus.textContent = currentPlan.focus;
-            dashDayTitle.textContent = currentPlan.title;
-            dashPercentText.textContent = `${percent}% (${completedCount}/30 Days)`;
-            dashProgressBar.style.width = `${percent}%`;
-            calendarStatsBadge.textContent = `${completedCount} / 30 Days Finished (${percent}%)`;
+      if (wasPlaying) {
+        if (changedSeg) {
+          narrationState.lastSpokenSegIdx = -1;
+          startNarrationLoop(true);
+        } else {
+          updateNarrationUI();
         }
+      } else {
+        narrationState.lastSpokenSegIdx = idx;
+        narrationState.status = targetSec > 0 ? 'paused' : 'ready';
+        updateNarrationUI();
+      }
+    }
 
-        // Render Completion-Only Monthly Calendar Grid View
-        function renderCalendarTracker() {
-            calendarGridContainer.innerHTML = '';
-            
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = now.getMonth();
-            const todayDateNum = now.getDate();
+    function seekNarrationFromClick(event) {
+      const track = document.getElementById('narration-track');
+      if (!track || !narrationState.segments.length) return;
+      const rect = track.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width)));
+      const targetSec = ratio * narrationState.totalSec;
+      const wasPlaying = narrationState.status === 'playing';
+      narrationState.elapsedSec = targetSec;
+      narrationState.lastTenSecWarnSegIdx = -1;
 
-            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-            document.getElementById('calendarMonthLabel').textContent = `${monthNames[month]} ${year}`;
+      if (targetSec >= narrationState.totalSec) {
+        speechSeqId++;
+        clearNarrationTimer();
+        narrationState.status = 'finished';
+        updateNarrationUI();
+        return;
+      }
 
-            const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0 = Sun, 1 = Mon, etc.
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const { idx } = getSegmentAt(targetSec);
+      if (wasPlaying) {
+        narrationState.lastSpokenSegIdx = -1;
+        startNarrationLoop(true);
+      } else {
+        narrationState.lastSpokenSegIdx = idx;
+        narrationState.status = targetSec > 0 ? 'paused' : 'ready';
+        updateNarrationUI();
+      }
+    }
 
-            // Render leading empty offset cells for previous month padding
-            for (let e = 0; e < firstDayOfMonth; e++) {
-                const emptyCell = document.createElement('div');
-                emptyCell.className = 'min-h-[75px] sm:min-h-[85px] p-2 rounded-xl bg-brand-dark/20 border border-brand-border/20 opacity-30 select-none';
-                calendarGridContainer.appendChild(emptyCell);
-            }
+    function speakText(text, force = false) {
+      if (!force && !state.voiceEnabled) return;
+      speechSeqId++;
+      clearNarrationTimer();
+      narrationState.status = 'ready';
+      narrationState.elapsedSec = 0;
+      narrationState.lastSpokenSegIdx = -1;
+      narrationState.lastTenSecWarnSegIdx = -1;
+      updateNarrationUI();
+      safeSpeak(text, 'set');
+    }
 
-            // Render actual monthly dates (1 to daysInMonth)
-            for (let dateNum = 1; dateNum <= daysInMonth; dateNum++) {
-                const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(dateNum).padStart(2, '0')}`;
-                const completedDayNum = userProgress.completedDates ? userProgress.completedDates[dateKey] : null;
-                const isCompleted = !!completedDayNum;
-                const isToday = dateNum === todayDateNum;
+    function updateVoiceToggleUI() {
+      const btn = document.getElementById('btn-voice-toggle');
+      const iconOn = document.getElementById('voice-icon-on');
+      const iconOff = document.getElementById('voice-icon-off');
+      const label = document.getElementById('voice-toggle-label');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', state.voiceEnabled ? 'true' : 'false');
+      if (state.voiceEnabled) {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#7c3aed]/20 hover:bg-[#7c3aed]/30 border border-[#7c3aed]/50 text-violet-200 text-xs font-bold transition-all';
+        iconOn.classList.remove('hidden');
+        iconOff.classList.add('hidden');
+        label.textContent = 'Voice On';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#1e293b] hover:bg-slate-700/80 border border-slate-700 text-slate-400 text-xs font-bold transition-all';
+        iconOn.classList.add('hidden');
+        iconOff.classList.remove('hidden');
+        label.textContent = 'Voice Off';
+      }
+    }
 
-                const dayCard = document.createElement('div');
+    function toggleVoiceNarration() {
+      unlockAudioContext();
+      state.voiceEnabled = !state.voiceEnabled;
+      saveState();
+      updateVoiceToggleUI();
+      if (state.voiceEnabled) {
+        showToast('Voice narration turned on');
+        speakText('Voice narration on.', true);
+      } else {
+        stopSpeech();
+        showToast('Voice narration turned off');
+      }
+    }
 
-                dayCard.className = `min-h-[75px] sm:min-h-[85px] p-2.5 rounded-xl text-left flex flex-col justify-between border relative ${
-                    isCompleted
-                        ? 'bg-brand-accent/15 border-brand-accent/60 text-brand-accent shadow-sm'
-                        : isToday
-                            ? 'bg-brand-dark border-brand-orange ring-1 ring-brand-orange text-white'
-                            : 'bg-brand-dark/50 border-brand-border/60 text-gray-400'
-                }`;
+    function formatExerciseSpeech(ex, idx) {
+      const repsText = String(ex.reps).replace('/leg', ' per leg').replace('/side', ' per side').replace('/arm', ' per arm').replace('-', ' to ');
+      return `Exercise ${idx + 1}: ${ex.name}. ${ex.sets} sets of ${repsText}, rest ${ex.rest} seconds.`;
+    }
 
-                dayCard.innerHTML = `
-                    <div class="flex items-center justify-between w-full">
-                        <span class="text-xs font-extrabold ${isToday ? 'text-brand-orange' : isCompleted ? 'text-brand-accent' : 'text-gray-400'}">${dateNum}</span>
-                        ${isCompleted 
-                            ? '<i class="fa-solid fa-circle-check text-brand-accent text-xs"></i>' 
-                            : isToday 
-                                ? '<span class="text-[9px] font-black uppercase tracking-wider text-brand-orange bg-brand-orange/10 px-1 rounded">Today</span>' 
-                                : ''
-                        }
-                    </div>
-                    <div class="my-1">
-                        ${isCompleted 
-                            ? `<span class="text-[10px] font-black uppercase text-brand-accent block">Day ${completedDayNum}</span>
-                               <span class="text-[9px] text-gray-300 font-medium line-clamp-1">Workout Done</span>`
-                            : `<span class="text-[10px] text-gray-600 font-medium block">--</span>`
-                        }
-                    </div>
-                `;
+    function speakSingleExercise(idx) {
+      const dayObj = getActiveDayObj();
+      const ex = dayObj.exercises[idx];
+      if (!ex) return;
+      if (!state.voiceEnabled) {
+        state.voiceEnabled = true;
+        saveState();
+        updateVoiceToggleUI();
+      }
+      speakText(formatExerciseSpeech(ex, idx), true);
+    }
 
-                calendarGridContainer.appendChild(dayCard);
-            }
+
+
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let editingIndex = null;
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            program: Array.isArray(parsed.program) && parsed.program.length === 40
+              ? parsed.program
+              : generateProgram(false)
+          };
+        } else {
+          state.selectedDay = findNextIncompleteDay();
+          saveState();
         }
+      } catch (e) {
+        console.warn('Could not load state:', e);
+      }
+    }
 
-        // Render Cycle Buttons (1 to 6)
-        function renderCycleButtons() {
-            cycleButtonsContainer.innerHTML = '';
-            for (let c = 0; c < 6; c++) {
-                const btn = document.createElement('button');
-                const isSelected = c === activeCycleIndex;
-                btn.className = `px-3 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
-                    isSelected 
-                        ? 'bg-brand-orange text-white shadow-md' 
-                        : 'bg-brand-dark border border-brand-border text-gray-400 hover:text-white hover:border-gray-500'
-                }`;
-                btn.textContent = `Cycle ${c + 1}`;
-                btn.addEventListener('click', () => {
-                    activeCycleIndex = c;
-                    activeDayIndex = c * 5;
-                    localStorage.setItem('hybridGrind_activeDayIndex', activeDayIndex);
-                    renderDashboardBanner();
-                    renderCycleButtons();
-                    renderDayTabs();
-                    renderActiveWorkout();
-                });
-                cycleButtonsContainer.appendChild(btn);
-            }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function findNextIncompleteDay() {
+      for (let d = 1; d <= 40; d++) {
+        if (!state.completedDays.includes(d)) return d;
+      }
+      return 1;
+    }
+
+    function getActiveDayObj() {
+      return state.program[state.selectedDay - 1] || state.program[0];
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & RENDERING
+    // =========================================================================
+    function switchTab(tab) {
+      stopSpeech();
+      state.activeTab = tab;
+      const workoutView = document.getElementById('view-workout');
+      const calView = document.getElementById('view-calendar');
+      const tabWorkout = document.getElementById('tab-workout');
+      const tabCal = document.getElementById('tab-calendar');
+
+      const activeClass = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] text-white shadow-md shadow-[#7c3aed]/25';
+      const inactiveClass = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200';
+
+      if (tab === 'workout') {
+        workoutView.classList.remove('hidden');
+        calView.classList.add('hidden');
+        tabWorkout.className = activeClass;
+        tabCal.className = inactiveClass;
+      } else {
+        workoutView.classList.add('hidden');
+        calView.classList.remove('hidden');
+        tabCal.className = activeClass;
+        tabWorkout.className = inactiveClass;
+        renderCalendar();
+      }
+      saveState();
+    }
+
+    function renderOverallProgress() {
+      const done = state.completedDays.length;
+      const pct = Math.round((done / 40) * 100);
+      document.getElementById('overall-pct-text').textContent = `${pct}%`;
+      document.getElementById('overall-ring').setAttribute('stroke-dasharray', `${pct}, 100`);
+    }
+
+    function selectCycle(cycleNum) {
+      stopSpeech();
+      state.selectedDay = (cycleNum - 1) * 5 + 1;
+      saveState();
+      renderWorkout();
+    }
+
+    function selectDay(dayNum) {
+      stopSpeech();
+      state.selectedDay = dayNum;
+      saveState();
+      renderWorkout();
+    }
+
+    function renderWorkout() {
+      renderOverallProgress();
+      const dayObj = getActiveDayObj();
+      const activeCycle = dayObj.cycle;
+
+      document.getElementById('cycle-badge').textContent = `Cycle ${activeCycle} of 8`;
+      document.getElementById('day-of-40-label').textContent = `Day ${dayObj.day} of 40`;
+
+      const statusPill = document.getElementById('day-status-pill');
+      if (state.completedDays.includes(dayObj.day)) {
+        statusPill.classList.remove('hidden');
+      } else {
+        statusPill.classList.add('hidden');
+      }
+
+      // Cycle pills (1..8)
+      const cyclePills = document.getElementById('cycle-pills');
+      cyclePills.innerHTML = '';
+      for (let c = 1; c <= 8; c++) {
+        const isCurrent = c === activeCycle;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectCycle(c);
+        btn.className = isCurrent
+          ? 'px-3 py-1 rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#3b82f6] text-white text-xs font-extrabold whitespace-nowrap shadow-sm transition-all'
+          : 'px-3 py-1 rounded-lg bg-[#0f172a] text-slate-400 border border-slate-700 hover:text-white text-xs font-semibold whitespace-nowrap transition-all';
+        btn.textContent = `Cycle ${c}`;
+        cyclePills.appendChild(btn);
+      }
+
+      // 5 Days in current cycle
+      const dayPills = document.getElementById('day-pills');
+      dayPills.innerHTML = '';
+      const startDay = (activeCycle - 1) * 5 + 1;
+      for (let i = 0; i < 5; i++) {
+        const dNum = startDay + i;
+        const dData = state.program[dNum - 1];
+        const isSelected = dNum === dayObj.day;
+        const isDone = state.completedDays.includes(dNum);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectDay(dNum);
+        btn.className = isSelected
+          ? 'py-2 px-1 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#6366f1] to-[#3b82f6] text-white text-center shadow-md shadow-[#7c3aed]/25 transition-all'
+          : isDone
+            ? 'py-2 px-1 rounded-xl bg-[#3b82f6]/15 border border-[#3b82f6]/50 text-blue-300 text-center transition-all'
+            : 'py-2 px-1 rounded-xl bg-[#0f172a] border border-slate-700 text-slate-300 hover:border-[#6366f1]/60 text-center transition-all';
+        btn.innerHTML = `
+          <div class="text-[10px] font-bold opacity-80 leading-none">D${dNum}</div>
+          <div class="text-xs font-extrabold mt-1 truncate">${dData.shortLabel}</div>
+        `;
+        dayPills.appendChild(btn);
+      }
+
+      document.getElementById('active-day-title').textContent = `Day ${dayObj.day}: ${dayObj.title}`;
+      document.getElementById('active-day-subtitle').textContent = `Cycle ${dayObj.cycle} • Mixed: Intermediate & Advanced • ${dayObj.exercises.length} exercises`;
+
+      // Exercises
+      const checkedArr = state.checkedExercises[dayObj.day] || [];
+      const doneCount = dayObj.exercises.filter((_, idx) => checkedArr[idx]).length;
+      document.getElementById('checked-count-badge').textContent = `${doneCount} / ${dayObj.exercises.length} Done`;
+
+      const listEl = document.getElementById('exercise-list');
+      listEl.innerHTML = '';
+
+      dayObj.exercises.forEach((ex, idx) => {
+        const isChecked = !!checkedArr[idx];
+        const formLink = ex.formUrl || makeFormUrl(ex.name);
+        const mg = ex.muscleGroup || ex.group || 'Core';
+        const badgeClasses = ['Chest', 'Shoulders', 'Triceps'].includes(mg)
+          ? 'px-2 py-0.5 rounded-md bg-[#7c3aed]/25 border border-[#7c3aed]/60 text-violet-200 text-[10px] font-extrabold uppercase tracking-wider'
+          : ['Back', 'Biceps'].includes(mg)
+            ? 'px-2 py-0.5 rounded-md bg-[#3b82f6]/25 border border-[#3b82f6]/60 text-blue-200 text-[10px] font-extrabold uppercase tracking-wider'
+            : ['Glutes', 'Quads', 'Posterior Chain'].includes(mg)
+              ? 'px-2 py-0.5 rounded-md bg-[#6366f1]/25 border border-[#6366f1]/60 text-indigo-200 text-[10px] font-extrabold uppercase tracking-wider'
+              : 'px-2 py-0.5 rounded-md bg-[#0f172a] border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-wider';
+
+        const card = document.createElement('div');
+        card.id = `ex-card-${idx}`;
+        card.className = `rounded-2xl border p-3.5 transition-all space-y-2.5 ${
+          isChecked
+            ? 'bg-[#7c3aed]/15 border-[#7c3aed]/50'
+            : 'bg-[#1e293b] border-slate-700/80'
+        }`;
+
+        card.innerHTML = `
+          <!-- Top Row: Full-width Header (Checkbox + Exercise Name + Muscle Badge) -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <button type="button" onclick="toggleExerciseCheck(${idx})" aria-label="Mark exercise complete"
+                class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all ${
+                  isChecked
+                    ? 'bg-gradient-to-br from-[#7c3aed] to-[#3b82f6] border-[#6366f1] text-white'
+                    : 'border-slate-500 hover:border-[#6366f1] bg-[#0f172a]'
+                }">
+                ${isChecked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </button>
+              <span class="text-sm sm:text-base font-bold ${isChecked ? 'text-slate-400 line-through' : 'text-white'} leading-snug break-words">
+                ${escapeHtml(ex.name)}
+              </span>
+            </div>
+            <span class="${badgeClasses} shrink-0 mt-0.5">
+              ${escapeHtml(mg)}
+            </span>
+          </div>
+
+          <!-- Bottom Row: Sets / Reps / Rest on Left • Action Buttons on Right -->
+          <div class="flex items-center justify-between gap-2 pl-9 flex-wrap">
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
+              <span class="text-violet-300">${ex.sets} sets × ${escapeHtml(String(ex.reps))}</span>
+              <span class="text-slate-500">•</span>
+              <span>Rest ${ex.rest}s</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+              <!-- Listen / Voice Narration Button -->
+              <button type="button" onclick="speakSingleExercise(${idx})" title="Read exercise aloud" aria-label="Read ${escapeHtml(ex.name)} aloud"
+                class="p-2 rounded-xl bg-[#0f172a] hover:bg-[#3b82f6]/20 border border-slate-700 hover:border-[#3b82f6]/50 text-slate-300 hover:text-blue-300 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/>
+                </svg>
+              </button>
+
+              <!-- Direct YouTube Form Tutorial Link -->
+              <a href="${formLink}" target="_blank" rel="noopener noreferrer" title="View beginner form tutorial"
+                class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#3b82f6]/15 hover:bg-[#3b82f6]/25 border border-[#3b82f6]/40 text-blue-300 text-xs font-bold transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Form
+              </a>
+
+              <!-- One-Tap Refresh Button (same muscle group, avoids duplicates) -->
+              <button type="button" onclick="refreshExercise(${idx})" title="Swap exercise (${escapeHtml(mg)})"
+                class="p-2 rounded-xl bg-[#0f172a] hover:bg-[#7c3aed]/20 border border-slate-700 hover:border-[#7c3aed]/50 text-slate-300 hover:text-violet-300 transition-all">
+                <svg id="refresh-icon-${idx}" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+              </button>
+
+              <!-- Edit Exercise Button -->
+              <button type="button" onclick="openEditExerciseModal(${idx})" title="Edit or reorder exercise"
+                class="p-2 rounded-xl bg-[#0f172a] hover:bg-[#6366f1]/20 border border-slate-700 hover:border-[#6366f1]/50 text-slate-300 hover:text-indigo-300 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      const nextDay = dayObj.day < 40 ? dayObj.day + 1 : 1;
+      document.getElementById('complete-day-btn-text').textContent = state.completedDays.includes(dayObj.day)
+        ? `Day ${dayObj.day} Completed • Advance to Day ${nextDay}`
+        : `Complete Day ${dayObj.day} & Advance`;
+
+      if (narrationState.status !== 'playing' && narrationState.status !== 'paused') {
+        loadNarrationForActiveDay();
+      }
+    }
+
+    function toggleExerciseCheck(idx) {
+      const dayNum = state.selectedDay;
+      if (!Array.isArray(state.checkedExercises[dayNum])) {
+        state.checkedExercises[dayNum] = [];
+      }
+      const nowChecked = !state.checkedExercises[dayNum][idx];
+      state.checkedExercises[dayNum][idx] = nowChecked;
+      saveState();
+      renderWorkout();
+      if (nowChecked) {
+        const dayObj = getActiveDayObj();
+        const ex = dayObj.exercises[idx];
+        const doneCount = dayObj.exercises.filter((_, i) => state.checkedExercises[dayNum][i]).length;
+        if (doneCount === dayObj.exercises.length) {
+          speakText(`${ex.name} done. All exercises complete! Ready to finish Day ${dayNum}.`);
+        } else {
+          speakText(`${ex.name} done. ${doneCount} of ${dayObj.exercises.length} complete.`);
         }
+      }
+    }
 
-        // Render Day Tabs for Active Cycle
-        function renderDayTabs() {
-            dayTabsContainer.innerHTML = '';
-            const startDayIdx = activeCycleIndex * 5;
-            
-            for (let i = startDayIdx; i < startDayIdx + 5; i++) {
-                const plan = workoutPlan[i];
-                const btn = document.createElement('button');
-                const isActive = i === activeDayIndex;
-                const isCompleted = userProgress.completedDays.includes(plan.dayNum);
+    function refreshExercise(idx) {
+      const dayObj = getActiveDayObj();
+      const current = dayObj.exercises[idx];
+      const group = current.group && MUSCLE_GROUP_POOLS[current.group] ? current.group : 'Core';
+      const pool = MUSCLE_GROUP_POOLS[group];
 
-                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 whitespace-nowrap ${
-                    isActive 
-                        ? 'bg-gradient-to-r from-brand-red to-brand-orange text-white shadow-lg shadow-brand-red/30' 
-                        : isCompleted 
-                            ? 'bg-brand-dark text-brand-accent border border-brand-accent/40'
-                            : 'bg-brand-dark text-gray-400 border border-brand-border hover:border-gray-600 hover:text-white'
-                }`;
-                btn.innerHTML = `${isCompleted ? '<i class="fa-solid fa-circle-check text-brand-accent"></i>' : '<i class="fa-solid fa-dumbbell"></i>'} Day ${plan.dayNum}`;
-                
-                btn.addEventListener('click', () => {
-                    activeDayIndex = i;
-                    localStorage.setItem('hybridGrind_activeDayIndex', activeDayIndex);
-                    renderDashboardBanner();
-                    renderDayTabs();
-                    renderActiveWorkout();
-                });
-                dayTabsContainer.appendChild(btn);
-            }
+      const existingNames = new Set(dayObj.exercises.map(e => e.name.toLowerCase()));
+      const currentPos = pool.findIndex(p => p.name.toLowerCase() === current.name.toLowerCase());
+
+      let replacement = null;
+      for (let step = 1; step <= pool.length; step++) {
+        const candidate = pool[(currentPos + step + pool.length) % pool.length];
+        if (!existingNames.has(candidate.name.toLowerCase())) {
+          replacement = { ...candidate };
+          break;
         }
+      }
+      if (!replacement) replacement = { ...pool[(currentPos + 1) % pool.length] };
 
-        function getLatestLog(exName) {
-            const logs = userProgress.weightLogs.filter(l => l.exerciseName === exName);
-            return logs.length ? logs[logs.length - 1] : null;
-        }
+      dayObj.exercises[idx] = replacement;
+      saveState();
+      stopSpeech();
+      renderWorkout();
 
-        // Render Active Workout Plan Detail
-        function renderActiveWorkout() {
-            const plan = workoutPlan[activeDayIndex];
-            const isCompleted = userProgress.completedDays.includes(plan.dayNum);
+      const card = document.getElementById(`ex-card-${idx}`);
+      const icon = document.getElementById(`refresh-icon-${idx}`);
+      if (card) card.classList.add('card-flash');
+      if (icon) icon.classList.add('spin-once');
+      showToast(`Swapped to ${replacement.name}`);
+      speakText(`Swapped to ${replacement.name}.`);
+    }
 
-            workoutDetailsCard.innerHTML = `
-                <!-- Day Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brand-border pb-5">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="bg-brand-red/20 text-brand-red border border-brand-red/30 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">Day ${plan.dayNum} of 30</span>
-                            <span class="text-xs text-gray-400 font-medium">${plan.focus}</span>
-                            ${isCompleted ? '<span class="bg-brand-accent/20 text-brand-accent border border-brand-accent/30 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase"><i class="fa-solid fa-check"></i> Completed</span>' : ''}
-                        </div>
-                        <h3 class="text-2xl font-black text-white tracking-tight">${plan.title}</h3>
-                    </div>
-                </div>
+    function completeCurrentDay() {
+      const dayNum = state.selectedDay;
+      if (!state.completedDays.includes(dayNum)) {
+        state.completedDays.push(dayNum);
+      }
+      const todayISO = getTodayISO();
+      if (!state.completedDates.includes(todayISO)) {
+        state.completedDates.push(todayISO);
+      }
+      const nextDay = dayNum < 40 ? dayNum + 1 : 1;
+      state.selectedDay = nextDay;
+      saveState();
+      renderWorkout();
+      showToast(`Day ${dayNum} complete! Loaded Day ${nextDay}`);
+      const nextObj = getActiveDayObj();
+      speakText(`Day ${dayNum} complete! Moving to Day ${nextDay}: ${nextObj.title}.`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-                <!-- PHASE 1: COMPACT KETTLEBELL WORKOUT BANNER -->
-                <div class="bg-brand-dark/90 border border-brand-border/80 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-inner">
-                    <div class="flex items-center gap-3 w-full sm:w-auto">
-                        <span class="w-8 h-8 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xs font-black border border-brand-orange/30 shrink-0">KB</span>
-                        <div class="truncate">
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Phase 1 (20-30 Min)</span>
-                                <span class="text-[10px] text-brand-orange font-semibold">• ${plan.kbSession.focus}</span>
-                            </div>
-                            <h5 class="text-xs font-black text-white truncate">${plan.kbSession.title}</h5>
-                        </div>
-                    </div>
-                    <a href="${plan.kbSession.link}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-3.5 py-2 rounded-lg bg-gradient-to-r from-brand-red to-brand-orange hover:from-brand-orange hover:to-brand-red text-white text-xs font-extrabold uppercase tracking-wider shadow-md shadow-brand-red/20 transition flex items-center justify-center gap-1.5 shrink-0">
-                        <i class="fa-brands fa-youtube text-sm"></i> Launch YouTube <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-                    </a>
-                </div>
+    // =========================================================================
+    // 6. RESET & SHUFFLE (TWO-STEP DOUBLE CONFIRMATION MODAL)
+    // =========================================================================
+    function openResetStep1() {
+      document.getElementById('reset-modal-2').classList.add('hidden');
+      document.getElementById('reset-modal-1').classList.remove('hidden');
+    }
 
-                <!-- PHASE 2: TRADITIONAL GYM WORKOUT & EDIT CONTROLS -->
-                <div class="space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h4 class="text-base font-extrabold text-white flex items-center gap-2 uppercase tracking-wide">
-                            <span class="w-7 h-7 rounded-lg bg-brand-red/20 text-brand-red flex items-center justify-center text-xs border border-brand-red/30">2</span>
-                            Phase 2: Gym Weight Session (~30 Mins)
-                        </h4>
-                        <button onclick="openAddExerciseModal(${plan.dayNum})" class="px-3 py-1.5 rounded-lg bg-brand-dark border border-brand-orange/50 hover:border-brand-orange text-brand-orange text-xs font-bold transition flex items-center gap-1.5 self-start sm:self-auto">
-                            <i class="fa-solid fa-plus"></i> Add New Exercise
-                        </button>
-                    </div>
+    function openResetStep2() {
+      document.getElementById('reset-modal-1').classList.add('hidden');
+      document.getElementById('reset-modal-2').classList.remove('hidden');
+    }
 
-                    <!-- Exercises List -->
-                    <div class="grid grid-cols-1 gap-4">
-                        ${plan.gymSession.length === 0 ? `
-                            <div class="p-6 text-center text-xs text-gray-500 border border-dashed border-brand-border rounded-xl">
-                                No exercises added for this day yet. Click "Add New Exercise" above to customize!
-                            </div>
-                        ` : plan.gymSession.map((ex, exIdx) => {
-                            const latestLog = getLatestLog(ex.name);
-                            return `
-                                <div class="p-4 rounded-xl border bg-brand-dark/80 border-brand-border space-y-3">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2">
-                                            <div class="flex flex-col gap-0.5 text-gray-500">
-                                                <button onclick="moveExercise(${plan.dayNum}, ${exIdx}, -1)" ${exIdx === 0 ? 'disabled class="opacity-20"' : 'class="hover:text-white"'}>
-                                                    <i class="fa-solid fa-chevron-up text-[10px]"></i>
-                                                </button>
-                                                <button onclick="moveExercise(${plan.dayNum}, ${exIdx}, 1)" ${exIdx === plan.gymSession.length - 1 ? 'disabled class="opacity-20"' : 'class="hover:text-white"'}>
-                                                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                                                </button>
-                                            </div>
+    function closeResetModals() {
+      document.getElementById('reset-modal-1').classList.add('hidden');
+      document.getElementById('reset-modal-2').classList.add('hidden');
+    }
 
-                                            <div>
-                                                <div class="flex items-center gap-2">
-                                                    <p class="text-sm font-bold text-white">${ex.name}</p>
-                                                    <button onclick="openEditExerciseModal(${plan.dayNum}, ${exIdx})" class="text-gray-400 hover:text-brand-orange text-xs transition" title="Edit Exercise">
-                                                        <i class="fa-solid fa-pen"></i>
-                                                    </button>
-                                                </div>
-                                                <span class="text-[11px] text-gray-400 font-medium">${ex.category || 'Gym Exercise'}</span>
-                                            </div>
-                                        </div>
+    function confirmResetAndShuffle() {
+      stopSpeech();
+      state.completedDays = [];
+      state.completedDates = [];
+      state.checkedExercises = {};
+      state.selectedDay = 1;
+      state.program = generateProgram(true);
+      saveState();
+      closeResetModals();
+      renderWorkout();
+      if (state.activeTab === 'calendar') renderCalendar();
+      showToast('Progress reset & all 40 days shuffled!');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-                                        <div class="flex items-center gap-3">
-                                            ${latestLog ? `<span class="text-[11px] text-brand-accent font-mono"><i class="fa-solid fa-clock-rotate-left"></i> Last: ${latestLog.weight} lbs × ${latestLog.reps} reps</span>` : ''}
-                                            <span class="text-xs font-black text-brand-red bg-brand-red/10 border border-brand-red/20 px-2.5 py-1 rounded-lg">
-                                                Target: ${ex.sets} × ${ex.reps}
-                                            </span>
-                                        </div>
-                                    </div>
+    // =========================================================================
+    // 7. ADD / EDIT / REORDER EXERCISE MODAL (NO trash/delete button)
+    // =========================================================================
+    function openAddExerciseModal() {
+      editingIndex = null;
+      document.getElementById('modal-title').textContent = 'Add Exercise';
+      document.getElementById('modal-name').value = '';
+      document.getElementById('modal-group').value = 'Core';
+      document.getElementById('modal-sets').value = '3';
+      document.getElementById('modal-reps').value = '10-12';
+      document.getElementById('modal-rest').value = '60';
+      document.getElementById('modal-reorder-row').classList.add('hidden');
+      document.getElementById('exercise-modal').classList.remove('hidden');
+    }
 
-                                    <!-- Quick Log Input Controls (Retains values after logging) -->
-                                    <div class="pt-2 border-t border-brand-border/60 flex items-center gap-2 flex-wrap sm:flex-nowrap">
-                                        <div class="flex items-center gap-1.5 flex-1">
-                                            <span class="text-xs text-gray-400 font-medium whitespace-nowrap">Weight (lbs):</span>
-                                            <input type="number" id="weight_${plan.dayNum}_${exIdx}" placeholder="${latestLog ? latestLog.weight : 'lbs'}" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-brand-red">
-                                        </div>
-                                        <div class="flex items-center gap-1.5 flex-1">
-                                            <span class="text-xs text-gray-400 font-medium whitespace-nowrap">Reps:</span>
-                                            <input type="number" id="reps_${plan.dayNum}_${exIdx}" placeholder="${latestLog ? latestLog.reps : 'reps'}" class="w-full bg-brand-card border border-brand-border rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-brand-red">
-                                        </div>
-                                        <button onclick="saveExerciseLog(${plan.dayNum}, '${ex.name.replace(/'/g, "\\'")}', 'weight_${plan.dayNum}_${exIdx}', 'reps_${plan.dayNum}_${exIdx}')" class="w-full sm:w-auto px-4 py-1.5 rounded-lg bg-brand-red hover:bg-brand-orange text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-md">
-                                            <i class="fa-solid fa-floppy-disk"></i> Log Set
-                                        </button>
-                                    </div>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                </div>
+    function openEditExerciseModal(idx) {
+      editingIndex = idx;
+      const ex = getActiveDayObj().exercises[idx];
+      document.getElementById('modal-title').textContent = 'Edit Exercise';
+      document.getElementById('modal-name').value = ex.name;
+      document.getElementById('modal-group').value = ex.group && MUSCLE_GROUP_POOLS[ex.group] ? ex.group : 'Core';
+      document.getElementById('modal-sets').value = ex.sets;
+      document.getElementById('modal-reps').value = ex.reps;
+      document.getElementById('modal-rest').value = ex.rest;
+      document.getElementById('modal-reorder-row').classList.remove('hidden');
+      document.getElementById('exercise-modal').classList.remove('hidden');
+    }
 
-                <!-- COMPLETE DAY & ADVANCE BUTTON -->
-                <div class="pt-6 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="text-xs text-gray-400">
-                        ${isCompleted ? '<span class="text-brand-accent font-bold"><i class="fa-solid fa-check-double"></i> Day completed! Feel free to log more or advance.</span>' : 'Complete all phases and tap below to mark this day finished.'}
-                    </div>
-                    <button onclick="completeCurrentDay(${plan.dayNum})" class="w-full sm:w-auto px-8 py-3.5 rounded-xl ${isCompleted ? 'bg-brand-card border border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-brand-dark' : 'bg-gradient-to-r from-brand-accent to-emerald-400 text-brand-dark font-black shadow-lg shadow-brand-accent/20 hover:opacity-95'} text-sm font-black uppercase tracking-wider transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-trophy"></i> ${isCompleted ? 'Marked Complete (Click to Toggle)' : `Complete Day ${plan.dayNum} & Advance`}
-                    </button>
-                </div>
-            `;
-        }
+    function closeExerciseModal() {
+      document.getElementById('exercise-modal').classList.add('hidden');
+    }
 
-        // Complete Day & Default Next-Day Auto-Advance Workflow
-        window.completeCurrentDay = function(dayNum) {
-            const idx = userProgress.completedDays.indexOf(dayNum);
-            const now = new Date();
-            const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    function moveEditingExercise(delta) {
+      if (editingIndex === null) return;
+      const list = getActiveDayObj().exercises;
+      const target = editingIndex + delta;
+      if (target < 0 || target >= list.length) return;
+      const temp = list[editingIndex];
+      list[editingIndex] = list[target];
+      list[target] = temp;
+      editingIndex = target;
+      saveState();
+      renderWorkout();
+      showToast('Reordered exercise');
+    }
 
-            if (!userProgress.completedDates) {
-                userProgress.completedDates = {};
-            }
+    function saveExerciseModal() {
+      const name = document.getElementById('modal-name').value.trim();
+      const group = document.getElementById('modal-group').value;
+      const sets = Math.max(1, parseInt(document.getElementById('modal-sets').value, 10) || 3);
+      const reps = document.getElementById('modal-reps').value.trim() || '10';
+      const rest = Math.max(30, parseInt(document.getElementById('modal-rest').value, 10) || 60);
 
-            if (idx > -1) {
-                userProgress.completedDays.splice(idx, 1);
-                delete userProgress.completedDates[dateKey];
-                showToast(`Day ${dayNum} unmarked.`);
-            } else {
-                userProgress.completedDays.push(dayNum);
-                userProgress.completedDates[dateKey] = dayNum;
-                showToast(`🎉 Day ${dayNum} Completed! Progress Saved.`);
-                
-                if (dayNum < 30) {
-                    activeDayIndex = dayNum; // since array index for Day X is X
-                    activeCycleIndex = Math.floor(activeDayIndex / 5);
-                    localStorage.setItem('hybridGrind_activeDayIndex', activeDayIndex);
-                }
-            }
+      if (!name) {
+        showToast('Please enter an exercise name');
+        return;
+      }
 
-            saveProgress();
-            renderDashboardBanner();
-            renderCalendarTracker();
-            renderCycleButtons();
-            renderDayTabs();
-            renderActiveWorkout();
-        };
+      const dayObj = getActiveDayObj();
+      const entry = { name, group, muscleGroup: group, sets, reps, rest, formUrl: makeFormUrl(name) };
 
-        // Modal Handlers & Exercise Editing Logic
-        window.openAddExerciseModal = function(dayNum) {
-            modalTitle.innerHTML = `<i class="fa-solid fa-plus text-brand-orange"></i> Add New Exercise`;
-            modalDayNum.value = dayNum;
-            modalExIndex.value = "-1";
-            modalExName.value = "";
-            modalExSets.value = "";
-            modalExReps.value = "";
-            modalExCategory.value = "";
-            exerciseModal.classList.remove('hidden');
-        };
+      if (editingIndex === null) {
+        dayObj.exercises.push(entry);
+        showToast(`Added ${name}`);
+      } else {
+        dayObj.exercises[editingIndex] = entry;
+        showToast(`Saved ${name}`);
+      }
 
-        window.openEditExerciseModal = function(dayNum, exIdx) {
-            const dayObj = workoutPlan.find(d => d.dayNum === dayNum);
-            const ex = dayObj.gymSession[exIdx];
+      saveState();
+      closeExerciseModal();
+      renderWorkout();
+    }
 
-            modalTitle.innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-orange"></i> Edit Exercise`;
-            modalDayNum.value = dayNum;
-            modalExIndex.value = exIdx;
-            modalExName.value = ex.name;
-            modalExSets.value = ex.sets;
-            modalExReps.value = ex.reps;
-            modalExCategory.value = ex.category || "";
-            exerciseModal.classList.remove('hidden');
-        };
+    // =========================================================================
+    // 8. MONTHLY CALENDAR (True Sun-Sat Grid, Completion-Only)
+    // =========================================================================
+    function jumpToCurrentMonth() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      renderCalendar();
+    }
 
-        window.closeExerciseModal = function() {
-            exerciseModal.classList.add('hidden');
-        };
+    function renderCalendar() {
+      const monthNames = [
+        'January','February','March','April','May','June',
+        'July','August','September','October','November','December'
+      ];
+      document.getElementById('cal-month-title').textContent = `${monthNames[calMonth]} ${calYear}`;
 
-        function handleExerciseFormSubmit(e) {
-            e.preventDefault();
-            const dayNum = parseInt(modalDayNum.value);
-            const exIdx = parseInt(modalExIndex.value);
-            const dayObj = workoutPlan.find(d => d.dayNum === dayNum);
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayISO = getTodayISO();
 
-            const newExData = {
-                name: modalExName.value.trim(),
-                sets: modalExSets.value.trim(),
-                reps: modalExReps.value.trim(),
-                category: modalExCategory.value.trim() || 'Gym Exercise'
-            };
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
 
-            if (exIdx === -1) {
-                dayObj.gymSession.push(newExData);
-                showToast("New exercise added!");
-            } else {
-                dayObj.gymSession[exIdx] = newExData;
-                showToast("Exercise updated!");
-            }
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'aspect-square rounded-xl bg-[#0f172a]/30';
+        grid.appendChild(empty);
+      }
 
-            saveWorkoutPlan();
-            closeExerciseModal();
-            renderActiveWorkout();
-        }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isToday = iso === todayISO;
+        const isCompleted = state.completedDates.includes(iso);
 
-        window.moveExercise = function(dayNum, exIdx, direction) {
-            const dayObj = workoutPlan.find(d => d.dayNum === dayNum);
-            const targetIdx = exIdx + direction;
-            if (targetIdx < 0 || targetIdx >= dayObj.gymSession.length) return;
+        const cell = document.createElement('div');
+        cell.className = `aspect-square rounded-xl flex flex-col items-center justify-center relative text-sm font-bold transition-all ${
+          isCompleted
+            ? 'bg-gradient-to-br from-[#7c3aed]/40 to-[#3b82f6]/40 border border-[#6366f1] text-white'
+            : 'bg-[#0f172a] border border-slate-800 text-slate-400'
+        } ${isToday ? 'ring-2 ring-[#3b82f6] text-white' : ''}`;
 
-            const temp = dayObj.gymSession[exIdx];
-            dayObj.gymSession[exIdx] = dayObj.gymSession[targetIdx];
-            dayObj.gymSession[targetIdx] = temp;
+        cell.innerHTML = `
+          <span>${d}</span>
+          ${isCompleted ? '<svg class="w-3.5 h-3.5 text-blue-300 mt-0.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+        `;
+        grid.appendChild(cell);
+      }
 
-            saveWorkoutPlan();
-            renderActiveWorkout();
-        };
+      document.getElementById('cal-days-done').textContent = `${state.completedDays.length} / 40`;
+      document.getElementById('cal-dates-done').textContent = `${state.completedDates.length}`;
+    }
 
-        // Log Weight & Reps per Exercise (Input values stay populated)
-        window.saveExerciseLog = function(dayNum, exerciseName, weightInputId, repsInputId) {
-            const weightVal = parseFloat(document.getElementById(weightInputId).value);
-            const repsVal = parseInt(document.getElementById(repsInputId).value);
-
-            if (isNaN(weightVal) || isNaN(repsVal) || weightVal <= 0 || repsVal <= 0) {
-                showToast("Please enter valid positive weight and reps!");
-                return;
-            }
-
-            const existingLogs = userProgress.weightLogs.filter(l => l.exerciseName === exerciseName);
-            const maxPreviousWeight = existingLogs.reduce((max, l) => Math.max(max, l.weight), 0);
-            const isPR = weightVal > maxPreviousWeight;
-
-            const newLog = {
-                id: Date.now(),
-                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                dayNum: dayNum,
-                exerciseName: exerciseName,
-                weight: weightVal,
-                reps: repsVal,
-                isPR: isPR
-            };
-
-            userProgress.weightLogs.push(newLog);
-            saveProgress();
-            
-            // Retain values in input boxes
-            renderActiveWorkout();
-            showToast(isPR ? "🔥 NEW PERSONAL RECORD LOGGED!" : "Set successfully logged!");
-        };
-
-        function renderHistoryView() {
-            const searchTerm = logSearchInput.value.toLowerCase().trim();
-            const filteredLogs = userProgress.weightLogs.filter(l => 
-                l.exerciseName.toLowerCase().includes(searchTerm) || 
-                l.date.toLowerCase().includes(searchTerm) ||
-                `day ${l.dayNum}`.includes(searchTerm)
-            ).reverse();
-
-            logCountBadge.textContent = `${filteredLogs.length} Entry Logs`;
-
-            // Compute PRs per exercise
-            const prMap = {};
-            userProgress.weightLogs.forEach(l => {
-                if (!prMap[l.exerciseName] || l.weight > prMap[l.exerciseName].weight) {
-                    prMap[l.exerciseName] = l;
-                }
-            });
-
-            const prKeys = Object.keys(prMap);
-            if (prKeys.length === 0) {
-                prHighlightsContainer.innerHTML = `<p class="text-xs text-gray-500 italic col-span-full">No PRs recorded yet. Log sets during workouts to track PRs.</p>`;
-            } else {
-                prHighlightsContainer.innerHTML = prKeys.slice(0, 5).map(key => {
-                    const pr = prMap[key];
-                    return `
-                        <div class="bg-brand-dark/90 border border-brand-orange/30 p-3 rounded-xl flex flex-col justify-between">
-                            <span class="text-[10px] text-brand-orange font-bold uppercase truncate">${pr.exerciseName}</span>
-                            <div class="flex items-baseline space-x-1 mt-1">
-                                <span class="text-lg font-black text-white">${pr.weight}</span>
-                                <span class="text-[10px] text-gray-400">lbs × ${pr.reps}</span>
-                            </div>
-                            <span class="text-[9px] text-gray-500 mt-1"><i class="fa-solid fa-trophy text-brand-orange"></i> Max PR</span>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            if (filteredLogs.length === 0) {
-                logsHistoryList.innerHTML = `<div class="p-6 text-center text-xs text-gray-500 border border-brand-border rounded-xl">No logs found matching your criteria.</div>`;
-            } else {
-                logsHistoryList.innerHTML = filteredLogs.map(log => `
-                    <div class="p-3 bg-brand-dark/80 border border-brand-border rounded-xl flex items-center justify-between gap-3 text-xs">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg ${log.isPR ? 'bg-brand-orange/20 text-brand-orange border border-brand-orange/40' : 'bg-brand-card text-gray-400'} flex items-center justify-center font-bold">
-                                ${log.isPR ? '<i class="fa-solid fa-fire"></i>' : '<i class="fa-solid fa-dumbbell"></i>'}
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="font-bold text-white">${log.exerciseName}</span>
-                                    ${log.isPR ? '<span class="text-[9px] font-black uppercase text-brand-orange bg-brand-orange/10 px-1.5 py-0.5 rounded border border-brand-orange/30">PR</span>' : ''}
-                                </div>
-                                <span class="text-[10px] text-gray-500">Day ${log.dayNum} Split • ${log.date}</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4">
-                            <div class="text-right">
-                                <span class="font-black text-brand-accent text-sm">${log.weight} lbs</span>
-                                <span class="text-[10px] text-gray-400 block">${log.reps} Reps</span>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', initApp);
-    </script>
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateVoiceToggleUI();
+      switchTab(state.activeTab || 'workout');
+      renderWorkout();
+    });
+  </script>
 </body>
 </html>
-```
